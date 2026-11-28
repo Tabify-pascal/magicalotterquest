@@ -19,6 +19,9 @@ public class TurnManager : MonoBehaviour
     [SerializeField] private EnemyController enemyController;
     [SerializeField] private Combatant player;
     [SerializeField] private Combatant enemy;
+    [Header("Rewards")]
+    [SerializeField] private CardRewardManager cardRewardManager;
+    [SerializeField] private float rewardDelay = 1.5f;
 
     [Header("Animations")]
     [SerializeField] private CombatAnimator playerAnimator;
@@ -40,6 +43,13 @@ public class TurnManager : MonoBehaviour
     public bool IsCombatOver =>
         CurrentState == TurnState.Victory ||
         CurrentState == TurnState.Defeat;
+
+    private IEnumerator ShowRewardsAfterVictory()
+    {
+        yield return new WaitForSeconds(rewardDelay);
+
+        cardRewardManager.ShowRewards();
+    }
 
     private void OnEnable()
     {
@@ -123,6 +133,8 @@ public class TurnManager : MonoBehaviour
         playerAnimator.PlayVictory();
 
         Debug.Log("VICTORY!");
+
+        StartCoroutine(ShowRewardsAfterVictory());
     }
 
     private void HandlePlayerDeath()
