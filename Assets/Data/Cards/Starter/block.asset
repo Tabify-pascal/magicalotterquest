@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: block
   m_EditorClassIdentifier: Assembly-CSharp::CardData
   cardName: Block
-  artwork: {fileID: 544457950835671316, guid: 7a1e3523deda37443a35e9a0612f75e6, type: 3}
+  artwork: {fileID: 21300000, guid: 19b4439a05793e845bbe0944564b5452, type: 3}
   cardType: 1
   targetType: 1
   energyCost: 1

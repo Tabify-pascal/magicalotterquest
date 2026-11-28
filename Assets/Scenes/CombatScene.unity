@@ -1994,10 +1994,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DeckManager
   startingDeck:
   - card: {fileID: 11400000, guid: 71a6cc9b6416bc94d84f132f5fe5351d, type: 2}
-    amount: 5
+    amount: 3
     isUpgraded: 0
   - card: {fileID: 11400000, guid: ba85093e580c858419cb4d365bcd8848, type: 2}
-    amount: 5
+    amount: 3
+    isUpgraded: 0
+  - card: {fileID: 11400000, guid: ca37a843071e6004a9d6d1741f391113, type: 2}
+    amount: 1
+    isUpgraded: 0
+  - card: {fileID: 11400000, guid: 44d0d8ca24c4bb340a31050b2d77f530, type: 2}
+    amount: 1
+    isUpgraded: 0
+  - card: {fileID: 11400000, guid: cc63cc75a067e124792d662150702334, type: 2}
+    amount: 1
     isUpgraded: 0
 --- !u!1 &1002073287
 GameObject:
