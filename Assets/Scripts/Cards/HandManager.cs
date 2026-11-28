@@ -28,8 +28,8 @@ public class HandManager : MonoBehaviour
             cardView.SetCard(card);
 
             cardView
-                .GetComponent<CardPlayTest>()
-                .Initialize(targetingController);
+                .GetComponent<CardInteraction>()
+                .Initialize(targetingController.SelectCard);
 
             cardsInHand.Add(cardView);
         }
