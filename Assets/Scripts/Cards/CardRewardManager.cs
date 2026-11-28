@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public class CardRewardManager : MonoBehaviour
 {
@@ -15,6 +16,7 @@ public class CardRewardManager : MonoBehaviour
 
     [Header("Settings")]
     [SerializeField, Min(1)] private int rewardCount = 3;
+
 
     private readonly List<CardView> spawnedCards = new();
 
@@ -77,9 +79,10 @@ public class CardRewardManager : MonoBehaviour
         if (!rewardActive)
             return;
 
-        Debug.Log($"Reward selected: {cardView.Card.Name}");
+        RunManager.Instance.AddCard(cardView.Card);
 
         CloseRewards();
+        ContinueRun();
     }
 
     private void SkipReward()
@@ -90,6 +93,14 @@ public class CardRewardManager : MonoBehaviour
         Debug.Log("Card reward skipped.");
 
         CloseRewards();
+        ContinueRun();
+    }
+
+    private void ContinueRun()
+    {
+        SceneManager.LoadScene(
+            SceneManager.GetActiveScene().name
+        );
     }
 
     private void CloseRewards()

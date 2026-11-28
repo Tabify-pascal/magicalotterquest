@@ -136,7 +136,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &37817170
 RectTransform:
   m_ObjectHideFlags: 0
@@ -852,6 +852,7 @@ MonoBehaviour:
   rewardDelay: 1.5
   playerAnimator: {fileID: 1258497323}
   enemyAnimator: {fileID: 824984095}
+  deckManager: {fileID: 882010757}
   endTurnButton: {fileID: 1885831634}
   enemyIntentUI: {fileID: 666307573}
   cardsPerTurn: 5
@@ -2264,22 +2265,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8ccaeb88bf2bdf34ba734aab6ae593a5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeckManager
-  startingDeck:
-  - card: {fileID: 11400000, guid: 71a6cc9b6416bc94d84f132f5fe5351d, type: 2}
-    amount: 3
-    isUpgraded: 0
-  - card: {fileID: 11400000, guid: ba85093e580c858419cb4d365bcd8848, type: 2}
-    amount: 3
-    isUpgraded: 0
-  - card: {fileID: 11400000, guid: ca37a843071e6004a9d6d1741f391113, type: 2}
-    amount: 1
-    isUpgraded: 0
-  - card: {fileID: 11400000, guid: 44d0d8ca24c4bb340a31050b2d77f530, type: 2}
-    amount: 1
-    isUpgraded: 0
-  - card: {fileID: 11400000, guid: cc63cc75a067e124792d662150702334, type: 2}
-    amount: 1
-    isUpgraded: 0
 --- !u!1 &1002073287
 GameObject:
   m_ObjectHideFlags: 0
@@ -2328,6 +2313,61 @@ MonoBehaviour:
   cardPrefab: {fileID: 7582555282855295650, guid: 33fa36be65565e548a80652b5b6ce863, type: 3}
   handContainer: {fileID: 73351705}
   targetingController: {fileID: 442126954}
+--- !u!1 &1083997089
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1083997090}
+  - component: {fileID: 1083997091}
+  m_Layer: 0
+  m_Name: RunManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1083997090
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1083997089}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 84.18925, y: 349.6958, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1083997091
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1083997089}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3db360e57e7e6044cb8a120abc6c4cb8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RunManager
+  startingDeck:
+  - card: {fileID: 11400000, guid: 71a6cc9b6416bc94d84f132f5fe5351d, type: 2}
+    amount: 5
+    isUpgraded: 0
+  - card: {fileID: 11400000, guid: ba85093e580c858419cb4d365bcd8848, type: 2}
+    amount: 4
+    isUpgraded: 0
+  - card: {fileID: 11400000, guid: ca37a843071e6004a9d6d1741f391113, type: 2}
+    amount: 1
+    isUpgraded: 0
+  startingMaxHealth: 10
 --- !u!1 &1200696158
 GameObject:
   m_ObjectHideFlags: 0
@@ -2888,7 +2928,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1279531933
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4138,14 +4178,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.16226411, g: 0.13440368, b: 0.13440368, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: 32a9391ccce3527418cd6a89702e54f9, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -4296,3 +4336,4 @@ SceneRoots:
   - {fileID: 1337020194}
   - {fileID: 1980521976}
   - {fileID: 433392332}
+  - {fileID: 1083997090}
