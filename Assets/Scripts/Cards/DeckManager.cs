@@ -3,47 +3,28 @@ using UnityEngine;
 
 public class DeckManager : MonoBehaviour
 {
-    [Header("Starting Deck")]
-    [SerializeField]
-    private List<StartingDeckEntry> startingDeck = new();
-
     private readonly List<CardInstance> drawPile = new();
     private readonly List<CardInstance> discardPile = new();
 
     public int DrawPileCount => drawPile.Count;
     public int DiscardPileCount => discardPile.Count;
 
-    private void Awake()
-    {
-        InitializeDeck();
-    }
-
-    private void InitializeDeck()
+    public void InitializeDeck()
     {
         drawPile.Clear();
         discardPile.Clear();
 
-        foreach (StartingDeckEntry entry in startingDeck)
+        foreach (CardInstance card in RunManager.Instance.Deck)
         {
-            if (entry == null || entry.card == null)
-                continue;
-
-            for (int i = 0; i < entry.amount; i++)
-            {
-                drawPile.Add(
-                    new CardInstance(
-                        entry.card,
-                        entry.isUpgraded
-                    )
-                );
-            }
+            drawPile.Add(new CardInstance(
+                card.Data,
+                card.IsUpgraded
+            ));
         }
 
         Shuffle(drawPile);
 
-        Debug.Log(
-            $"Deck initialized with {drawPile.Count} cards."
-        );
+        Debug.Log($"Deck initialized with {drawPile.Count} cards.");
     }
 
     public CardInstance DrawCard()

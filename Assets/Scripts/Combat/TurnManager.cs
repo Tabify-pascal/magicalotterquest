@@ -26,6 +26,7 @@ public class TurnManager : MonoBehaviour
     [Header("Animations")]
     [SerializeField] private CombatAnimator playerAnimator;
     [SerializeField] private CombatAnimator enemyAnimator;
+    [SerializeField] private DeckManager deckManager;
 
     [Header("UI")]
     [SerializeField] private Button endTurnButton;
@@ -65,6 +66,8 @@ public class TurnManager : MonoBehaviour
 
     private void Start()
     {
+        deckManager.InitializeDeck();
+
         StartPlayerTurn();
     }
 
