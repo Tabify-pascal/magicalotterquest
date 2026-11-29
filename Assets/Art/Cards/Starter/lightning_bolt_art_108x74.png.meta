@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: c5e8a42f3c287a340b9fda03fd9b4b05
+guid: 7ef08e7d2cbe71c4d86109232019daff
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6712527181768830005
-    second: card_frames_red_blue_128x176_0
+      213: 4272929489102836974
+    second: lightning_bolt_art_108x74_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,7 +46,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -115,45 +115,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: card_frames_red_blue_128x176_0
+      name: lightning_bolt_art_108x74_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 128
-        height: 176
+        width: 108
+        height: 74
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 53c2c7648efa72d50800000000000000
-      internalID: 6712527181768830005
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: card_frames_red_blue_128x176_1
-      rect:
-        serializedVersion: 2
-        x: 128
-        y: 0
-        width: 128
-        height: 176
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a443deaa50c42634f9f197a92a06e252
-      internalID: -1998066794
+      spriteID: ee4144c3bbe7c4b30800000000000000
+      internalID: 4272929489102836974
       vertices: []
       indices: 
       edges: []
@@ -162,7 +140,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5272505467114134ab92bdea73ba0cac
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -170,12 +148,9 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries:
-      - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":128.0,"y":176.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+      entries: []
     nameFileIdTable:
-      card_frames_red_blue_128x176_0: 6712527181768830005
-      card_frames_red_blue_128x176_1: -1998066794
+      lightning_bolt_art_108x74_0: 4272929489102836974
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
