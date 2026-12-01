@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -16,59 +17,115 @@ public class TurnManager : MonoBehaviour
     [SerializeField] private EnergyManager energyManager;
     [SerializeField] private CardTargetingController targetingController;
     [SerializeField] private HandManager handManager;
-    [SerializeField] private EnemyController enemyController;
+    [SerializeField] private DeckManager deckManager;
     [SerializeField] private Combatant player;
-    [SerializeField] private Combatant enemy;
+    [SerializeField] private CombatAnimator playerAnimator;
+
+    [Header("Encounter")]
+    [SerializeField] private EncounterSpawner encounterSpawner;
+    [SerializeField] private EncounterData encounter;
+
     [Header("Rewards")]
     [SerializeField] private CardRewardManager cardRewardManager;
     [SerializeField] private float rewardDelay = 1.5f;
 
-    [Header("Animations")]
-    [SerializeField] private CombatAnimator playerAnimator;
-    [SerializeField] private CombatAnimator enemyAnimator;
-    [SerializeField] private DeckManager deckManager;
-
     [Header("UI")]
     [SerializeField] private Button endTurnButton;
-    [SerializeField] private EnemyIntentContainer enemyIntentUI;
 
     [Header("Turn Settings")]
     [SerializeField, Min(1)] private int cardsPerTurn = 5;
+
+    private readonly List<EnemyController> enemies = new();
+    private readonly HashSet<EnemyController> defeatedEnemies = new();
 
     public TurnState CurrentState { get; private set; }
     public int TurnNumber { get; private set; }
 
     public bool IsPlayerTurn =>
-        CurrentState == TurnState.Player;
+        CurrentState == TurnState.Player && TurnNumber > 0;
 
     public bool IsCombatOver =>
         CurrentState == TurnState.Victory ||
         CurrentState == TurnState.Defeat;
 
-    private IEnumerator ShowRewardsAfterVictory()
-    {
-        yield return new WaitForSeconds(rewardDelay);
-
-        cardRewardManager.ShowRewards();
-    }
-
-    private void OnEnable()
-    {
-        player.OnDeath += HandlePlayerDeath;
-        enemy.OnDeath += HandleEnemyDeath;
-    }
-
-    private void OnDisable()
-    {
-        player.OnDeath -= HandlePlayerDeath;
-        enemy.OnDeath -= HandleEnemyDeath;
-    }
-
     private void Start()
     {
+        endTurnButton.interactable = false;
+
+        RunManager run = RunManager.Instance;
+
+        player.InitializeHealth(
+            run.MaxHealth,
+            run.CurrentHealth
+        );
+
+        encounterSpawner.SpawnEncounter(encounter);
+
+        enemies.AddRange(encounterSpawner.SpawnedEnemies);
+
+        if (enemies.Count == 0)
+        {
+            Debug.LogError("Encounter has no enemies.");
+            return;
+        }
+
+        player.OnDeath += HandlePlayerDeath;
+
+        foreach (EnemyController enemy in enemies)
+        {
+            enemy.Combatant.OnDeath += HandleEnemyDeath;
+        }
+
+        if (!player.IsAlive)
+        {
+            HandlePlayerDeath();
+            return;
+        }
+
         deckManager.InitializeDeck();
 
         StartPlayerTurn();
+    }
+
+    private void OnDestroy()
+    {
+        if (player != null)
+        {
+            player.OnDeath -= HandlePlayerDeath;
+        }
+
+        foreach (EnemyController enemy in enemies)
+        {
+            if (enemy != null && enemy.Combatant != null)
+            {
+                enemy.Combatant.OnDeath -= HandleEnemyDeath;
+            }
+        }
+    }
+
+    private void StartPlayerTurn()
+    {
+        if (IsCombatOver)
+            return;
+
+        TurnNumber++;
+        CurrentState = TurnState.Player;
+
+        player.ClearBlock();
+        energyManager.Refill();
+        handManager.DrawCards(cardsPerTurn);
+
+        foreach (EnemyController enemy in enemies)
+        {
+            if (enemy.IsAlive)
+            {
+                enemy.PrepareIntent();
+            }
+        }
+
+        endTurnButton.interactable = true;
+
+        Debug.Log($"Player turn {TurnNumber} started.");
     }
 
     public void EndPlayerTurn()
@@ -83,8 +140,6 @@ public class TurnManager : MonoBehaviour
         targetingController.CancelSelection();
         handManager.DiscardHand();
 
-        Debug.Log($"Player turn {TurnNumber} ended.");
-
         StartCoroutine(ExecuteEnemyTurn());
     }
 
@@ -92,38 +147,52 @@ public class TurnManager : MonoBehaviour
     {
         Debug.Log("Enemy turn started.");
 
-        yield return enemyController.ExecuteTurn();
+        foreach (EnemyController enemy in enemies)
+        {
+            if (IsCombatOver || !player.IsAlive)
+                yield break;
 
-        if (IsCombatOver)
-            yield break;
+            if (!enemy.IsAlive)
+                continue;
 
-        StartPlayerTurn();
+            yield return enemy.ExecuteTurn();
+        }
+
+        if (!IsCombatOver)
+        {
+            StartPlayerTurn();
+        }
     }
 
-    private void StartPlayerTurn()
+    private void HandleEnemyDeath()
     {
         if (IsCombatOver)
             return;
 
-        TurnNumber++;
-        CurrentState = TurnState.Player;
+        foreach (EnemyController enemy in enemies)
+        {
+            if (enemy.IsAlive)
+                continue;
 
-        player.ClearBlock();
+            if (!defeatedEnemies.Add(enemy))
+                continue;
 
-        energyManager.Refill();
-        handManager.DrawCards(cardsPerTurn);
+            enemy.ClearIntents();
+            enemy.CombatAnimator.PlayDefeat();
 
-        enemyController.PrepareIntent();
+            Debug.Log($"{enemy.name} defeated!");
+        }
 
-        endTurnButton.interactable = true;
+        foreach (EnemyController enemy in enemies)
+        {
+            if (enemy.IsAlive)
+                return;
+        }
 
-        Debug.Log(
-            $"Player turn {TurnNumber} started. " +
-            $"Cards in hand: {handManager.CardCount}"
-        );
+        HandleVictory();
     }
 
-    private void HandleEnemyDeath()
+    private void HandleVictory()
     {
         if (IsCombatOver)
             return;
@@ -132,12 +201,24 @@ public class TurnManager : MonoBehaviour
 
         FinishCombat();
 
-        enemyAnimator.PlayDefeat();
+        RunManager.Instance.SetCurrentHealth(
+            player.CurrentHealth
+        );
+
+        RunManager.Instance.RegisterVictory();
+
         playerAnimator.PlayVictory();
 
         Debug.Log("VICTORY!");
 
         StartCoroutine(ShowRewardsAfterVictory());
+    }
+
+    private IEnumerator ShowRewardsAfterVictory()
+    {
+        yield return new WaitForSeconds(rewardDelay);
+
+        cardRewardManager.ShowRewards();
     }
 
     private void HandlePlayerDeath()
@@ -148,6 +229,8 @@ public class TurnManager : MonoBehaviour
         CurrentState = TurnState.Defeat;
 
         FinishCombat();
+
+        RunManager.Instance.SetCurrentHealth(0);
 
         playerAnimator.PlayDefeat();
 
@@ -160,7 +243,10 @@ public class TurnManager : MonoBehaviour
 
         targetingController.CancelSelection();
 
-        enemyIntentUI.Clear();
+        foreach (EnemyController enemy in enemies)
+        {
+            enemy.ClearIntents();
+        }
 
         endTurnButton.interactable = false;
     }

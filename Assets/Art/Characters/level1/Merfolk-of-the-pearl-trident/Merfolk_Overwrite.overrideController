@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Merfolk_Overwrite
+  m_Controller: {fileID: 9100000, guid: 8bf21970f81424c47a3d0554077b67fe, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: a880b065c33f3ff4bb1a50724d4f9186, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: e9f797f5a9c87a54fbea5129f4c23194, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: eb3dc60f08549af49a513bec5e39a57d, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: a5dc5d9d85e1fa44dbf0bbd429cdf192, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: f3f3a762decc9674ca1d7e1f7cc1ee04, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 3ff7e487c151f9f4d8b8fe8e1acb5720, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 2f22866c23334234da176c6a13e7a53f, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 8dc3923a7dc4d374785e2607a9ae8b4b, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 83d11240015634d44b24571880fae443, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 01591154ed32ffb4b852067497fc56e0, type: 2}
