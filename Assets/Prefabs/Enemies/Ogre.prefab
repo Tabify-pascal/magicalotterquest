@@ -250,7 +250,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 469438369
-  m_SortingLayer: 2
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -1821285714463135704, guid: 8de004a813e603742b63dcab8bcab18f, type: 3}
@@ -274,7 +274,7 @@ Animator:
   m_GameObject: {fileID: 3095668445259266497}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 8bf21970f81424c47a3d0554077b67fe, type: 2}
+  m_Controller: {fileID: 22100000, guid: 6327ac8c13b8a954ca1695816ab0a1ea, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -370,6 +370,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyController
   attackDamage: 2
+  blockAmount: 3
   player: {fileID: 0}
   playerAnimator: {fileID: 0}
   intentUI: {fileID: 4796299543847252186}

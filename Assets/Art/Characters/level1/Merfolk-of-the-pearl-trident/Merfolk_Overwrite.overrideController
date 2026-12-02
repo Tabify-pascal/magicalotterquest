@@ -9,13 +9,13 @@ AnimatorOverrideController:
   m_Name: Merfolk_Overwrite
   m_Controller: {fileID: 9100000, guid: 8bf21970f81424c47a3d0554077b67fe, type: 2}
   m_Clips:
-  - m_OriginalClip: {fileID: 7400000, guid: a880b065c33f3ff4bb1a50724d4f9186, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 6c6f451c88f09c343bab828912a08dbc, type: 2}
     m_OverrideClip: {fileID: 7400000, guid: e9f797f5a9c87a54fbea5129f4c23194, type: 2}
-  - m_OriginalClip: {fileID: 7400000, guid: eb3dc60f08549af49a513bec5e39a57d, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: afe7df9142956e14995048e427283918, type: 2}
     m_OverrideClip: {fileID: 7400000, guid: a5dc5d9d85e1fa44dbf0bbd429cdf192, type: 2}
-  - m_OriginalClip: {fileID: 7400000, guid: f3f3a762decc9674ca1d7e1f7cc1ee04, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: d5b9b6ba22a5c4b4e91541b37a2a2aed, type: 2}
     m_OverrideClip: {fileID: 7400000, guid: 3ff7e487c151f9f4d8b8fe8e1acb5720, type: 2}
-  - m_OriginalClip: {fileID: 7400000, guid: 2f22866c23334234da176c6a13e7a53f, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 2a3da13a84b195842812104190ef34ae, type: 2}
     m_OverrideClip: {fileID: 7400000, guid: 8dc3923a7dc4d374785e2607a9ae8b4b, type: 2}
-  - m_OriginalClip: {fileID: 7400000, guid: 83d11240015634d44b24571880fae443, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 2e1d2cdf8bd953d48b0e764e97df8eb1, type: 2}
     m_OverrideClip: {fileID: 7400000, guid: 01591154ed32ffb4b852067497fc56e0, type: 2}

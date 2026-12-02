@@ -13,7 +13,7 @@ TagManager:
   - UI
   - Enemy
   - 
-  - 
+  - Shadow
   - 
   - 
   - 
@@ -41,10 +41,13 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
-  - name: background
+  - name: Background
     uniqueID: 1645327421
     locked: 0
-  - name: hero
+  - name: Shadow
+    uniqueID: 4104107525
+    locked: 0
+  - name: Characters
     uniqueID: 469438369
     locked: 0
   m_RenderingLayers:
