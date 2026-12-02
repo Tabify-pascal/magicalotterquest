@@ -1,13 +1,16 @@
-
 using System.Collections;
-using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine;
 
 [RequireComponent(typeof(Combatant))]
 [RequireComponent(typeof(CombatAnimator))]
 public class EnemyController : MonoBehaviour
 {
+    [Header("Temporary Behaviour")]
     [SerializeField, Min(0)] private int attackDamage = 2;
+    [SerializeField, Min(0)] private int blockAmount = 3;
+
+    [Header("References")]
     [SerializeField] private Combatant player;
     [SerializeField] private CombatAnimator playerAnimator;
     [SerializeField] private EnemyIntentContainer intentUI;
@@ -16,7 +19,12 @@ public class EnemyController : MonoBehaviour
 
     private Combatant combatant;
     private CombatAnimator combatAnimator;
-    private int intentIndex = 0;
+    private int intentIndex;
+
+    public Combatant Combatant => combatant;
+    public CombatAnimator CombatAnimator => combatAnimator;
+    public EnemyData Data { get; private set; }
+    public bool IsAlive => combatant.IsAlive;
 
     private void Awake()
     {
@@ -24,20 +32,78 @@ public class EnemyController : MonoBehaviour
         combatAnimator = GetComponent<CombatAnimator>();
     }
 
+    public void Initialize(
+        EnemyData data,
+        Combatant player,
+        CombatAnimator playerAnimator
+    )
+    {
+        Data = data;
+
+        this.player = player;
+        this.playerAnimator = playerAnimator;
+
+        attackDamage = data.attackDamage;
+        blockAmount = data.blockAmount;
+
+        combatant.InitializeHealth(
+            data.maxHealth,
+            data.maxHealth
+        );
+
+        intentIndex = 0;
+        ClearIntents();
+    }
+
+    public void PrepareIntent()
+    {
+        ClearIntents();
+
+        if (!IsAlive)
+            return;
+
+        if (intentIndex % 2 == 0)
+        {
+            currentIntents.Add(
+                new EnemyIntent(
+                    EnemyIntentType.Attack,
+                    attackDamage
+                )
+            );
+        }
+        else
+        {
+            currentIntents.Add(
+                new EnemyIntent(
+                    EnemyIntentType.Block,
+                    blockAmount
+                )
+            );
+        }
+
+        intentIndex++;
+
+        intentUI.ShowIntents(currentIntents);
+    }
+
+    public void ClearIntents()
+    {
+        currentIntents.Clear();
+        intentUI.Clear();
+    }
 
     public IEnumerator ExecuteTurn()
     {
         intentUI.Clear();
 
-        if (!combatant.IsAlive)
+        if (!IsAlive)
             yield break;
 
-        // Clear remaining block at the start of the enemy turn.
         combatant.ClearBlock();
 
         foreach (EnemyIntent intent in currentIntents)
         {
-            if (!combatant.IsAlive || !player.IsAlive)
+            if (!IsAlive || !player.IsAlive)
                 break;
 
             switch (intent.Type)
@@ -59,36 +125,6 @@ public class EnemyController : MonoBehaviour
         }
     }
 
-
-    public void PrepareIntent()
-    {
-        currentIntents.Clear();
-
-        if (intentIndex % 2 == 0)
-        {
-            currentIntents.Add(
-                new EnemyIntent(
-                    EnemyIntentType.Attack,
-                    attackDamage
-                )
-            );
-        }
-        else
-        {
-            currentIntents.Add(
-                new EnemyIntent(
-                    EnemyIntentType.Block,
-                    3
-                )
-            );
-        }
-
-        intentIndex++;
-
-        intentUI.ShowIntents(currentIntents);
-    }
-
-
     private IEnumerator ExecuteAttack(int damage)
     {
         yield return new WaitForSeconds(0.4f);
@@ -97,7 +133,7 @@ public class EnemyController : MonoBehaviour
 
         yield return new WaitForSeconds(0.4f);
 
-        if (!combatant.IsAlive || !player.IsAlive)
+        if (!IsAlive || !player.IsAlive)
             yield break;
 
         int previousHealth = player.CurrentHealth;
@@ -114,5 +150,4 @@ public class EnemyController : MonoBehaviour
 
         yield return new WaitForSeconds(0.5f);
     }
-
 }

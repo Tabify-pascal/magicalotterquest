@@ -72,4 +72,12 @@ public class Combatant : MonoBehaviour
 
         OnBlockChanged?.Invoke(CurrentBlock);
     }
+
+    public void InitializeHealth(int maximum, int current)
+    {
+        maxHealth = Mathf.Max(1, maximum);
+        CurrentHealth = Mathf.Clamp(current, 0, maxHealth);
+
+        OnHealthChanged?.Invoke(CurrentHealth, maxHealth);
+    }
 }
