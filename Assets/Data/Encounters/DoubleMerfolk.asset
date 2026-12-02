@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: DoubleMerfolk
   m_EditorClassIdentifier: Assembly-CSharp::EncounterData
   encounterName: DoubleMerfolk
-  background: {fileID: -5306115393646118230, guid: a5d62ef778265234fb7380e8d62769c6, type: 3}
+  background: {fileID: 21300000, guid: d86e7f8ff5e3fe047a76258739db611d, type: 3}
   enemies:
   - enemy: {fileID: 11400000, guid: d221129a2ae6b9144a982afcd5de71c7, type: 2}
     spawnSlot: 0
