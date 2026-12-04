@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf9e560d56cbe5145baaacb507e4be38, type: 3}
+  m_Name: GobinRaider
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  enemyName: Goblin Raider
+  color: 3
+  prefab: {fileID: 4039958198176381024, guid: b09a26067eadbdb4b9203b90338c7307, type: 3}
+  maxHealth: 5
+  attackDamage: 2
+  blockAmount: 1

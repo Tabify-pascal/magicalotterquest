@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: d86e7f8ff5e3fe047a76258739db611d
+guid: a8c4be0aaeee2ab4fb156b27d6cbd7f2
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 7882960694330844792
-    second: island_1280x720_0
+      213: 7643462992258918311
+    second: island_combat_v2_1280x720_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -98,24 +98,11 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: WebGL
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: island_1280x720_0
+      name: island_combat_v2_1280x720_0
       rect:
         serializedVersion: 2
         x: 0
@@ -130,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 876e4fb5cf6e56d60800000000000000
-      internalID: 7882960694330844792
+      spriteID: 7a7ef6b3819031a60800000000000000
+      internalID: 7643462992258918311
       vertices: []
       indices: 
       edges: []
@@ -150,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      island_1280x720_0: 7882960694330844792
+      island_combat_v2_1280x720_0: 7643462992258918311
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

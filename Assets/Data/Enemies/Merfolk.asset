@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   enemyName: Merfolk
   color: 1
-  prefab: {fileID: 6508965906515872166, guid: df9f6c4ac2f688f4e8869053d1d8c6d2, type: 3}
+  prefab: {fileID: 6363975244343218289, guid: e90deb735cf2bab4fb797fb7fe614fab, type: 3}
   maxHealth: 8
   attackDamage: 2
   blockAmount: 1

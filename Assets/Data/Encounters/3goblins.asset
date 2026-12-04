@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb829d47731932b4388a02982ea34d31, type: 3}
+  m_Name: 3goblins
+  m_EditorClassIdentifier: Assembly-CSharp::EncounterData
+  encounterName: 3Goblins
+  background: {fileID: 21300000, guid: a8c4be0aaeee2ab4fb156b27d6cbd7f2, type: 3}
+  enemies:
+  - enemy: {fileID: 11400000, guid: 726c6385a9c5cd048a9502995fb7fc7d, type: 2}
+    spawnSlot: 0
+  - enemy: {fileID: 11400000, guid: 726c6385a9c5cd048a9502995fb7fc7d, type: 2}
+    spawnSlot: 1
+  - enemy: {fileID: 11400000, guid: 726c6385a9c5cd048a9502995fb7fc7d, type: 2}
+    spawnSlot: 2

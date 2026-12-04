@@ -1,13 +1,18 @@
-
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class BlockUI : MonoBehaviour
 {
-    [SerializeField] private Combatant combatant;
     [SerializeField] private Image shieldIcon;
     [SerializeField] private TMP_Text blockText;
+
+    private Combatant combatant;
+
+    private void Awake()
+    {
+        combatant = GetComponentInParent<Combatant>();
+    }
 
     private void OnEnable()
     {
@@ -26,14 +31,12 @@ public class BlockUI : MonoBehaviour
     }
 
     private void Refresh(int block)
-{
-    Debug.Log($"BlockUI: {combatant.name} has {block} Block.");
+    {
+        bool hasBlock = block > 0;
 
-    bool hasBlock = block > 0;
+        shieldIcon.enabled = hasBlock;
+        blockText.enabled = hasBlock;
 
-    shieldIcon.enabled = hasBlock;
-    blockText.enabled = hasBlock;
-
-    blockText.text = block.ToString();
-}
+        blockText.text = block.ToString();
+    }
 }

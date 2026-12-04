@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: goblinraider_overwrite
+  m_Controller: {fileID: 9100000, guid: 8bf21970f81424c47a3d0554077b67fe, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 6c6f451c88f09c343bab828912a08dbc, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 9e32939e69e7bdc498744f4baf6c924b, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: afe7df9142956e14995048e427283918, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: b5c2be3b1d1259047a0f458c766be196, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: d5b9b6ba22a5c4b4e91541b37a2a2aed, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: b35955c535ef58e4d887b53b26c410b0, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 2a3da13a84b195842812104190ef34ae, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 1acf30dd3eaead24bb477fdab549cadd, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 2e1d2cdf8bd953d48b0e764e97df8eb1, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: b5deb4efe51cc8f499aa1b0b00704cbf, type: 2}

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   enemyName: Grey Ogre
   color: 3
-  prefab: {fileID: 3095668445259266497, guid: 25ec0b6a6a0526c4ea55d1a823cad381, type: 3}
+  prefab: {fileID: 2190864214058695992, guid: a7aa80f0fd2ada24e8284659acd54c66, type: 3}
   maxHealth: 10
   attackDamage: 2
   blockAmount: 3

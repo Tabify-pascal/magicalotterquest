@@ -1,24 +1,40 @@
-
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
 public class HealthBar : MonoBehaviour
 {
-    [SerializeField] private Combatant combatant;
     [SerializeField] private Slider slider;
     [SerializeField] private TMP_Text healthText;
 
-    private void Start()
+    private Combatant combatant;
+
+    private void Awake()
     {
-        combatant.OnHealthChanged += UpdateHealth;
-        UpdateHealth(combatant.CurrentHealth, combatant.MaxHealth);
+        combatant = GetComponentInParent<Combatant>();
     }
 
-    private void OnDestroy()
+    private void OnEnable()
     {
-        if (combatant != null)
-            combatant.OnHealthChanged -= UpdateHealth;
+        combatant.OnHealthChanged += UpdateHealth;
+
+        UpdateHealth(
+            combatant.CurrentHealth,
+            combatant.MaxHealth
+        );
+    }
+
+    private void Start()
+    {
+        UpdateHealth(
+            combatant.CurrentHealth,
+            combatant.MaxHealth
+        );
+    }
+
+    private void OnDisable()
+    {
+        combatant.OnHealthChanged -= UpdateHealth;
     }
 
     private void UpdateHealth(int current, int max)

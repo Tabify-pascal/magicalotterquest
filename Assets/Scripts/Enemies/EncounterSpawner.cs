@@ -63,7 +63,6 @@ public class EncounterSpawner : MonoBehaviour
                 spawnSlot
             );
 
-            enemyObject.transform.localPosition = Vector3.zero;
             enemyObject.transform.localRotation = Quaternion.identity;
             enemyObject.name = entry.enemy.enemyName;
 
@@ -77,6 +76,8 @@ public class EncounterSpawner : MonoBehaviour
                 Destroy(enemyObject);
                 continue;
             }
+            
+            enemyObject.transform.localPosition = enemyController.SpawnOffset;
 
             enemyController.Initialize(
                 entry.enemy,

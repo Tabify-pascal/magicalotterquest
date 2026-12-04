@@ -6,6 +6,9 @@ using UnityEngine;
 [RequireComponent(typeof(CombatAnimator))]
 public class EnemyController : MonoBehaviour
 {
+    [Header("Spawn Settings")]
+    [SerializeField] private Vector3 spawnOffset = Vector3.zero;
+
     [Header("Temporary Behaviour")]
     [SerializeField, Min(0)] private int attackDamage = 2;
     [SerializeField, Min(0)] private int blockAmount = 3;
@@ -25,6 +28,7 @@ public class EnemyController : MonoBehaviour
     public CombatAnimator CombatAnimator => combatAnimator;
     public EnemyData Data { get; private set; }
     public bool IsAlive => combatant.IsAlive;
+    public Vector3 SpawnOffset => spawnOffset;
 
     private void Awake()
     {

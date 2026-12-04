@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb829d47731932b4388a02982ea34d31, type: 3}
+  m_Name: 2enemies
+  m_EditorClassIdentifier: Assembly-CSharp::EncounterData
+  encounterName: 2_Enemies
+  background: {fileID: 21300000, guid: a8c4be0aaeee2ab4fb156b27d6cbd7f2, type: 3}
+  enemies:
+  - enemy: {fileID: 11400000, guid: 8560cfdc8b12bff4995e0b8ce26d41cc, type: 2}
+    spawnSlot: 0
+  - enemy: {fileID: 11400000, guid: d221129a2ae6b9144a982afcd5de71c7, type: 2}
+    spawnSlot: 2
