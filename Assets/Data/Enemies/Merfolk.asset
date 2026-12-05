@@ -16,5 +16,30 @@ MonoBehaviour:
   color: 1
   prefab: {fileID: 6363975244343218289, guid: e90deb735cf2bab4fb797fb7fe614fab, type: 3}
   maxHealth: 8
-  attackDamage: 2
-  blockAmount: 1
+  diceBehaviour:
+  - diceRoll: 1
+    intents:
+    - type: 1
+      value: 3
+  - diceRoll: 2
+    intents:
+    - type: 1
+      value: 2
+  - diceRoll: 3
+    intents:
+    - type: 0
+      value: 2
+  - diceRoll: 4
+    intents:
+    - type: 0
+      value: 1
+  - diceRoll: 5
+    intents:
+    - type: 0
+      value: 1
+  - diceRoll: 6
+    intents:
+    - type: 0
+      value: 1
+    - type: 0
+      value: 1

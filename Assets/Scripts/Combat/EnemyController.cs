@@ -9,10 +9,6 @@ public class EnemyController : MonoBehaviour
     [Header("Spawn Settings")]
     [SerializeField] private Vector3 spawnOffset = Vector3.zero;
 
-    [Header("Temporary Behaviour")]
-    [SerializeField, Min(0)] private int attackDamage = 2;
-    [SerializeField, Min(0)] private int blockAmount = 3;
-
     [Header("References")]
     [SerializeField] private Combatant player;
     [SerializeField] private CombatAnimator playerAnimator;
@@ -22,7 +18,6 @@ public class EnemyController : MonoBehaviour
 
     private Combatant combatant;
     private CombatAnimator combatAnimator;
-    private int intentIndex;
 
     public Combatant Combatant => combatant;
     public CombatAnimator CombatAnimator => combatAnimator;
@@ -47,47 +42,31 @@ public class EnemyController : MonoBehaviour
         this.player = player;
         this.playerAnimator = playerAnimator;
 
-        attackDamage = data.attackDamage;
-        blockAmount = data.blockAmount;
-
         combatant.InitializeHealth(
             data.maxHealth,
             data.maxHealth
         );
 
-        intentIndex = 0;
         ClearIntents();
     }
 
-    public void PrepareIntent()
+    public void PrepareIntent(int diceRoll)
     {
         ClearIntents();
 
         if (!IsAlive)
             return;
 
-        if (intentIndex % 2 == 0)
-        {
-            currentIntents.Add(
-                new EnemyIntent(
-                    EnemyIntentType.Attack,
-                    attackDamage
-                )
-            );
-        }
-        else
-        {
-            currentIntents.Add(
-                new EnemyIntent(
-                    EnemyIntentType.Block,
-                    blockAmount
-                )
-            );
-        }
-
-        intentIndex++;
+        currentIntents.AddRange(
+            Data.GetIntents(diceRoll)
+        );
 
         intentUI.ShowIntents(currentIntents);
+
+        Debug.Log(
+            $"{name} prepared {currentIntents.Count} " +
+            $"intents for dice roll {diceRoll}."
+        );
     }
 
     public void ClearIntents()
@@ -124,6 +103,12 @@ public class EnemyController : MonoBehaviour
                     );
 
                     yield return new WaitForSeconds(0.4f);
+                    break;
+
+                default:
+                    Debug.LogWarning(
+                        $"Intent {intent.Type} is not implemented."
+                    );
                     break;
             }
         }

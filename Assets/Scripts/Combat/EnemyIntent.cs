@@ -1,3 +1,5 @@
+using System;
+using UnityEngine;
 
 public enum EnemyIntentType
 {
@@ -9,15 +11,22 @@ public enum EnemyIntentType
     Unknown
 }
 
-[System.Serializable]
+[Serializable]
 public class EnemyIntent
 {
-    public EnemyIntentType Type { get; }
-    public int Value { get; }
+    [SerializeField] private EnemyIntentType type;
 
-    public EnemyIntent(EnemyIntentType type, int value = 0)
+    [SerializeField, Min(0)] private int value;
+
+    public EnemyIntentType Type => type;
+    public int Value => value;
+
+    public EnemyIntent(
+        EnemyIntentType type,
+        int value = 0
+    )
     {
-        Type = type;
-        Value = value;
+        this.type = type;
+        this.value = value;
     }
 }

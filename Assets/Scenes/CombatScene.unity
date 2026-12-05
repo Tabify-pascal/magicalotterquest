@@ -525,6 +525,7 @@ Transform:
   m_Children:
   - {fileID: 1002073288}
   - {fileID: 882010756}
+  - {fileID: 452526234}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &442126956
@@ -559,12 +560,14 @@ MonoBehaviour:
   deckManager: {fileID: 882010757}
   player: {fileID: 1258497322}
   playerAnimator: {fileID: 1258497323}
+  diceManager: {fileID: 452526235}
   encounterSpawner: {fileID: 1798583676}
-  encounter: {fileID: 11400000, guid: 8f9771bfbc42008498b12a3884a0a04c, type: 2}
+  encounter: {fileID: 11400000, guid: 421adc3aec641bc4eac2803c2220bf98, type: 2}
   cardRewardManager: {fileID: 433392331}
   rewardDelay: 1.5
   endTurnButton: {fileID: 1885831634}
   cardsPerTurn: 5
+  diceRollDelay: 0.65
 --- !u!1 &448775087
 GameObject:
   m_ObjectHideFlags: 0
@@ -666,6 +669,50 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 448775087}
   m_CullTransparentMesh: 1
+--- !u!1 &452526233
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 452526234}
+  - component: {fileID: 452526235}
+  m_Layer: 0
+  m_Name: DiceManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &452526234
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 452526233}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 442126955}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &452526235
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 452526233}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b3f8447617ff4749b8f938496cec2ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DiceManager
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -1207,6 +1254,112 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 437551126993567834, guid: 8c02a3f1e753c974e90057c7eacf5587, type: 3}
   m_PrefabInstance: {fileID: 889123219}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &904565956
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 904565957}
+  - component: {fileID: 904565959}
+  - component: {fileID: 904565958}
+  - component: {fileID: 904565960}
+  m_Layer: 5
+  m_Name: DiceUI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &904565957
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 904565956}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1337020194}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 55, y: -55}
+  m_SizeDelta: {x: 64, y: 64}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &904565958
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 904565956}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 2609880376478594500, guid: 96dd416624f23c047ab805e532539770, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 1
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &904565959
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 904565956}
+  m_CullTransparentMesh: 1
+--- !u!114 &904565960
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 904565956}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f50fe337d0253543890d7776d0386e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DiceUI
+  diceManager: {fileID: 452526235}
+  diceImage: {fileID: 904565958}
+  diceFaces:
+  - {fileID: 2609880376478594500, guid: 96dd416624f23c047ab805e532539770, type: 3}
+  - {fileID: -1623281589, guid: 96dd416624f23c047ab805e532539770, type: 3}
+  - {fileID: -893829997, guid: 96dd416624f23c047ab805e532539770, type: 3}
+  - {fileID: -1581423677, guid: 96dd416624f23c047ab805e532539770, type: 3}
+  - {fileID: -358847896, guid: 96dd416624f23c047ab805e532539770, type: 3}
+  - {fileID: -574302519, guid: 96dd416624f23c047ab805e532539770, type: 3}
+  rollFrames:
+  - {fileID: -1183205580, guid: 96dd416624f23c047ab805e532539770, type: 3}
+  - {fileID: 1295563637, guid: 96dd416624f23c047ab805e532539770, type: 3}
+  - {fileID: -230610463, guid: 96dd416624f23c047ab805e532539770, type: 3}
+  - {fileID: 426609123, guid: 96dd416624f23c047ab805e532539770, type: 3}
+  - {fileID: -1420035543, guid: 96dd416624f23c047ab805e532539770, type: 3}
+  - {fileID: 1589388014, guid: 96dd416624f23c047ab805e532539770, type: 3}
+  rollDuration: 0.6
+  frameDuration: 0.08
 --- !u!1 &1002073287
 GameObject:
   m_ObjectHideFlags: 0
@@ -1873,6 +2026,7 @@ RectTransform:
   - {fileID: 2129861789}
   - {fileID: 73351705}
   - {fileID: 877073440}
+  - {fileID: 904565957}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}

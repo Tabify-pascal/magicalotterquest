@@ -8,7 +8,8 @@ public enum TurnState
     Player,
     Enemy,
     Victory,
-    Defeat
+    Defeat,
+    StartingTurn
 }
 
 public class TurnManager : MonoBehaviour
@@ -20,6 +21,7 @@ public class TurnManager : MonoBehaviour
     [SerializeField] private DeckManager deckManager;
     [SerializeField] private Combatant player;
     [SerializeField] private CombatAnimator playerAnimator;
+    [SerializeField] private DiceManager diceManager;
 
     [Header("Encounter")]
     [SerializeField] private EncounterSpawner encounterSpawner;
@@ -34,6 +36,7 @@ public class TurnManager : MonoBehaviour
 
     [Header("Turn Settings")]
     [SerializeField, Min(1)] private int cardsPerTurn = 5;
+    [SerializeField, Min(0f)] private float diceRollDelay = 0.65f;
 
     private readonly List<EnemyController> enemies = new();
     private readonly HashSet<EnemyController> defeatedEnemies = new();
@@ -108,24 +111,47 @@ public class TurnManager : MonoBehaviour
         if (IsCombatOver)
             return;
 
+        StartCoroutine(PreparePlayerTurn());
+    }
+
+    private IEnumerator PreparePlayerTurn()
+    {
+        CurrentState = TurnState.StartingTurn;
+
+        endTurnButton.interactable = false;
+
         TurnNumber++;
-        CurrentState = TurnState.Player;
 
         player.ClearBlock();
         energyManager.Refill();
-        handManager.DrawCards(cardsPerTurn);
+
+        int diceRoll = diceManager.Roll();
+
+        yield return new WaitForSeconds(diceRollDelay);
+
+        if (IsCombatOver)
+            yield break;
+
+        // Relic effects will be triggered here later.
 
         foreach (EnemyController enemy in enemies)
         {
             if (enemy.IsAlive)
             {
-                enemy.PrepareIntent();
+                enemy.PrepareIntent(diceRoll);
             }
         }
 
+        handManager.DrawCards(cardsPerTurn);
+
+        CurrentState = TurnState.Player;
+
         endTurnButton.interactable = true;
 
-        Debug.Log($"Player turn {TurnNumber} started.");
+        Debug.Log(
+            $"Player turn {TurnNumber} started. " +
+            $"Dice roll: {diceRoll}"
+        );
     }
 
     public void EndPlayerTurn()
