@@ -12,6 +12,7 @@ public class CardTargetingController : MonoBehaviour
     [SerializeField] private CombatAnimator playerAnimator;
     [SerializeField] private Combatant player;
     [SerializeField] private HandManager handManager;
+    [SerializeField] private StormManager stormManager;
 
     private CardView selectedCard;
 
@@ -136,6 +137,8 @@ public class CardTargetingController : MonoBehaviour
         {
             player.GainBlock(card.Block);
         }
+
+        stormManager.RegisterCardPlayed();
 
         Debug.Log(
             $"Played {card.Name}: " +

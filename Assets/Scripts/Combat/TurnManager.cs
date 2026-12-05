@@ -22,6 +22,7 @@ public class TurnManager : MonoBehaviour
     [SerializeField] private Combatant player;
     [SerializeField] private CombatAnimator playerAnimator;
     [SerializeField] private DiceManager diceManager;
+    [SerializeField] private StormManager stormManager;
 
     [Header("Encounter")]
     [SerializeField] private EncounterSpawner encounterSpawner;
@@ -124,6 +125,7 @@ public class TurnManager : MonoBehaviour
 
         player.ClearBlock();
         energyManager.Refill();
+        stormManager.ResetStorm();
 
         int diceRoll = diceManager.Roll();
 
