@@ -13,8 +13,10 @@ public class CardTargetingController : MonoBehaviour
     [SerializeField] private Combatant player;
     [SerializeField] private HandManager handManager;
     [SerializeField] private StormManager stormManager;
+    [SerializeField] private ChargeManager chargeManager;
 
     private CardView selectedCard;
+    private RectTransform selectedCharge;
 
     public void SelectCard(CardView card)
     {
@@ -37,6 +39,7 @@ public class CardTargetingController : MonoBehaviour
             return;
         }
 
+        CancelSelection();
         selectedCard = card;
 
         // Self-targeting cards are played immediately.
@@ -51,7 +54,7 @@ public class CardTargetingController : MonoBehaviour
 
     private void Update()
     {
-        if (selectedCard == null)
+        if (selectedCard == null && selectedCharge == null)
             return;
 
         UpdateArrow();
@@ -60,7 +63,8 @@ public class CardTargetingController : MonoBehaviour
             !Mouse.current.leftButton.wasPressedThisFrame)
             return;
 
-        Vector2 mousePosition = Mouse.current.position.ReadValue();
+        Vector2 mousePosition =
+            Mouse.current.position.ReadValue();
 
         Vector3 worldPosition =
             combatCamera.ScreenToWorldPoint(mousePosition);
@@ -73,12 +77,20 @@ public class CardTargetingController : MonoBehaviour
         if (hit == null)
             return;
 
-        Combatant target = hit.GetComponentInParent<Combatant>();
+        Combatant target =
+            hit.GetComponentInParent<Combatant>();
 
         if (target == null || !target.IsAlive)
             return;
 
-        PlayCard(target);
+        if (selectedCharge != null)
+        {
+            PlayCharge(target);
+        }
+        else
+        {
+            PlayCard(target);
+        }
     }
 
     private void PlayCard(Combatant target)
@@ -102,6 +114,13 @@ public class CardTargetingController : MonoBehaviour
             return;
         }
 
+        int damage = card.Damage;
+
+        if (chargeManager.CurrentCharges > 0)
+        {
+            damage += card.DamageBonusWithCharge;
+        }
+
         // Play the appropriate player animation.
         if (card.Damage > 0)
         {
@@ -117,11 +136,11 @@ public class CardTargetingController : MonoBehaviour
         }
 
         // Apply damage to the target.
-        if (card.Damage > 0)
+        if (damage > 0)
         {
             int previousHealth = target.CurrentHealth;
 
-            target.TakeDamage(card.Damage);
+            target.TakeDamage(damage);
 
             if (target.IsAlive &&
                 target.CurrentHealth < previousHealth &&
@@ -136,6 +155,12 @@ public class CardTargetingController : MonoBehaviour
         if (card.Block > 0)
         {
             player.GainBlock(card.Block);
+        }
+
+        // Generate charges.
+        if (card.Charges > 0 && !turnManager.IsCombatOver)
+        {
+            chargeManager.GainCharges(card.Charges);
         }
 
         stormManager.RegisterCardPlayed();
@@ -155,16 +180,26 @@ public class CardTargetingController : MonoBehaviour
     public void CancelSelection()
     {
         selectedCard = null;
+        selectedCharge = null;
+
         targetingArrow.Hide();
     }
 
     private void UpdateArrow()
     {
-        if (selectedCard == null || Mouse.current == null)
+        if (Mouse.current == null)
             return;
 
-        RectTransform cardRect =
-            selectedCard.GetComponent<RectTransform>();
+        RectTransform cardRect = selectedCharge;
+
+        if (selectedCard != null)
+        {
+            cardRect =
+                selectedCard.GetComponent<RectTransform>();
+        }
+
+        if (cardRect == null)
+            return;
 
         Vector3[] corners = new Vector3[4];
         cardRect.GetWorldCorners(corners);
@@ -191,5 +226,58 @@ public class CardTargetingController : MonoBehaviour
         );
 
         targetingArrow.Show(startLocal, mouseLocal);
+    }
+
+    public void SelectCharge(RectTransform chargeRect)
+    {
+        if (!turnManager.IsPlayerTurn || !player.IsAlive)
+            return;
+
+        if (chargeManager.CurrentCharges <= 0)
+            return;
+
+        if (selectedCharge == chargeRect)
+        {
+            CancelSelection();
+            return;
+        }
+
+        CancelSelection();
+
+        selectedCharge = chargeRect;
+    }
+
+    private void PlayCharge(Combatant target)
+    {
+        if (!turnManager.IsPlayerTurn || !player.IsAlive)
+            return;
+
+        if (target == null || !target.IsAlive)
+            return;
+
+        CancelSelection();
+
+        if (!chargeManager.TrySpendCharge())
+            return;
+
+        int damage = chargeManager.ChargeDamage;
+
+        playerAnimator.PlaySpell();
+
+        int previousHealth = target.CurrentHealth;
+
+        target.TakeDamage(damage);
+
+        if (target.IsAlive &&
+            target.CurrentHealth < previousHealth &&
+            target.TryGetComponent(
+                out CombatAnimator targetAnimator))
+        {
+            targetAnimator.PlayHurt();
+        }
+
+        stormManager.RegisterCardPlayed();
+
+        Debug.Log($"Charge played: {damage} damage.");
     }
 }

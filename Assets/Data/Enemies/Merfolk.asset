@@ -20,15 +20,21 @@ MonoBehaviour:
   - diceRoll: 1
     intents:
     - type: 1
-      value: 3
+      value: 1
+    - type: 0
+      value: 1
   - diceRoll: 2
     intents:
     - type: 1
       value: 2
+    - type: 0
+      value: 1
   - diceRoll: 3
     intents:
     - type: 0
       value: 2
+    - type: 0
+      value: 1
   - diceRoll: 4
     intents:
     - type: 0

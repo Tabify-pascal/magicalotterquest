@@ -54,6 +54,9 @@ public class CardView : MonoBehaviour
         energyText.text = Card.EnergyCost.ToString();
         descriptionText.text = Card.Data.description
     .Replace("{damage}", Card.Damage.ToString())
-    .Replace("{block}", Card.Block.ToString());
+    .Replace("{block}", Card.Block.ToString())
+    .Replace("{charges}", Card.Charges.ToString())
+    .Replace("{chargeBonus}", Card.DamageBonusWithCharge.ToString()
+);
     }
 }

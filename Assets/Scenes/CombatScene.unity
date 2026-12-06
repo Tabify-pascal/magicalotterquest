@@ -459,6 +459,66 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 77ae7a813836fed4e9cc39785b024933, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StormManager
+--- !u!1 &378185377
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 378185378}
+  - component: {fileID: 378185379}
+  - component: {fileID: 378185380}
+  m_Layer: 0
+  m_Name: ChargeManager.cs
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &378185378
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 378185377}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 442126955}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &378185379
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 378185377}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 592967a74674a9042969c188882eb88e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChargeManager
+  maxCharges: 5
+  chargeDamage: 1
+--- !u!114 &378185380
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 378185377}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b27d36da70b6e744b3caf9429aa1be1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChargeDebug
+  chargeManager: {fileID: 378185379}
 --- !u!1 &387157109
 GameObject:
   m_ObjectHideFlags: 0
@@ -744,6 +804,7 @@ MonoBehaviour:
   player: {fileID: 1258497322}
   handManager: {fileID: 1002073289}
   stormManager: {fileID: 263052566}
+  chargeManager: {fileID: 378185379}
 --- !u!4 &442126955
 Transform:
   m_ObjectHideFlags: 0
@@ -761,6 +822,7 @@ Transform:
   - {fileID: 882010756}
   - {fileID: 452526234}
   - {fileID: 263052565}
+  - {fileID: 378185378}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &442126956
@@ -804,6 +866,7 @@ MonoBehaviour:
   endTurnButton: {fileID: 1885831634}
   cardsPerTurn: 5
   diceRollDelay: 0.65
+  chargeManager: {fileID: 378185379}
 --- !u!1 &448775087
 GameObject:
   m_ObjectHideFlags: 0
@@ -1689,14 +1752,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RunManager
   startingDeck:
-  - card: {fileID: 11400000, guid: 71a6cc9b6416bc94d84f132f5fe5351d, type: 2}
-    amount: 5
+  - card: {fileID: 11400000, guid: 3e63db2648401cd4faad5cc96c4daaf4, type: 2}
+    amount: 4
     isUpgraded: 0
-  - card: {fileID: 11400000, guid: ba85093e580c858419cb4d365bcd8848, type: 2}
+  - card: {fileID: 11400000, guid: 44324617ace5b174f917fe0d614c32d9, type: 2}
     amount: 4
     isUpgraded: 0
   - card: {fileID: 11400000, guid: ca37a843071e6004a9d6d1741f391113, type: 2}
-    amount: 1
+    amount: 2
     isUpgraded: 0
   startingMaxHealth: 10
 --- !u!1 &1200696158
@@ -2264,6 +2327,7 @@ RectTransform:
   - {fileID: 877073440}
   - {fileID: 904565957}
   - {fileID: 433072026}
+  - {fileID: 1361315875}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -2302,6 +2366,85 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1445259615}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1361315874
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1361315875}
+  - component: {fileID: 1361315876}
+  - component: {fileID: 1361315877}
+  m_Layer: 5
+  m_Name: ChargeUI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1361315875
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1361315874}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1337020194}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -374, y: 32}
+  m_SizeDelta: {x: 136, y: 24}
+  m_Pivot: {x: 0, y: 0.5}
+--- !u!114 &1361315876
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1361315874}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30649d3a9faa99c48a7b1166b86bf2a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.HorizontalLayoutGroup
+  m_Padding:
+    m_Left: 0
+    m_Right: 0
+    m_Top: 0
+    m_Bottom: 0
+  m_ChildAlignment: 4
+  m_Spacing: 4
+  m_ChildForceExpandWidth: 0
+  m_ChildForceExpandHeight: 1
+  m_ChildControlWidth: 0
+  m_ChildControlHeight: 0
+  m_ChildScaleWidth: 0
+  m_ChildScaleHeight: 0
+  m_ReverseArrangement: 0
+--- !u!114 &1361315877
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1361315874}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30b2d2cc853966742881e408196c164f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChargeUI
+  chargeManager: {fileID: 378185379}
+  chargePrefab: {fileID: 5083708760871416699, guid: 6983ad5f48dc4d2408d0aa1fd01d3514, type: 3}
+  chargeContainer: {fileID: 1361315875}
+  targetingController: {fileID: 442126954}
 --- !u!1 &1445259614
 GameObject:
   m_ObjectHideFlags: 0

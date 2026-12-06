@@ -23,6 +23,14 @@ public class CardData : ScriptableObject
     [Min(0)] public int block;
     [Min(0)] public int upgradedBlock;
 
+    [Header("Charges")]
+    [Min(0)] public int charges;
+    [Min(0)] public int upgradedCharges;
+
+    [Header("Conditional Damage")]
+    [Min(0)] public int damageBonusWithCharge;
+    [Min(0)] public int upgradedDamageBonusWithCharge;
+
     [Header("Description")]
     [TextArea]
     public string description;

@@ -38,6 +38,7 @@ public class TurnManager : MonoBehaviour
     [Header("Turn Settings")]
     [SerializeField, Min(1)] private int cardsPerTurn = 5;
     [SerializeField, Min(0f)] private float diceRollDelay = 0.65f;
+    [SerializeField] private ChargeManager chargeManager;
 
     private readonly List<EnemyController> enemies = new();
     private readonly HashSet<EnemyController> defeatedEnemies = new();

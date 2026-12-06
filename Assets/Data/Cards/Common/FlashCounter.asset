@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1c7ad4a8408a4d4f8949d7852bd9761, type: 3}
+  m_Name: FlashCounter
+  m_EditorClassIdentifier: Assembly-CSharp::CardData
+  cardName: Flash Counter
+  artwork: {fileID: 21300000, guid: 04155fe58b1c72548b64ddf137397b7b, type: 3}
+  cardType: 1
+  targetType: 1
+  energyCost: 1
+  damage: 0
+  upgradedDamage: 0
+  block: 0
+  upgradedBlock: 0
+  charges: 2
+  upgradedCharges: 3
+  description: Gain {charges} charges.

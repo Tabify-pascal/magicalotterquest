@@ -19,6 +19,16 @@ public class CardInstance
         ? Data.upgradedBlock
         : Data.block;
 
+    public int Charges =>
+        IsUpgraded
+            ? Data.upgradedCharges
+            : Data.charges;
+
+    public int DamageBonusWithCharge =>
+    IsUpgraded
+        ? Data.upgradedDamageBonusWithCharge
+        : Data.damageBonusWithCharge;
+
     public CardInstance(CardData data, bool isUpgraded = false)
     {
         Data = data;

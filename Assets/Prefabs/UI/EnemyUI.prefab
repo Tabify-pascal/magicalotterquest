@@ -69,7 +69,7 @@ MonoBehaviour:
     m_Top: 0
     m_Bottom: 0
   m_ChildAlignment: 4
-  m_Spacing: 4
+  m_Spacing: 2
   m_ChildForceExpandWidth: 0
   m_ChildForceExpandHeight: 0
   m_ChildControlWidth: 0
@@ -91,7 +91,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8136750962181603022, guid: 769dd2fdacde5be479bba8bf238d3dde, type: 3}
       propertyPath: m_PresetInfoIsWorld
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8583162385932095520, guid: 769dd2fdacde5be479bba8bf238d3dde, type: 3}
       propertyPath: m_Pivot.x
@@ -155,7 +155,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8583162385932095520, guid: 769dd2fdacde5be479bba8bf238d3dde, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 2.9100037
+      value: 2.9100342
       objectReference: {fileID: 0}
     - target: {fileID: 8583162385932095520, guid: 769dd2fdacde5be479bba8bf238d3dde, type: 3}
       propertyPath: m_AnchoredPosition.y
