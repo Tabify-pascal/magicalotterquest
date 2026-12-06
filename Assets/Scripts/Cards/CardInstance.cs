@@ -29,6 +29,11 @@ public class CardInstance
         ? Data.upgradedDamageBonusWithCharge
         : Data.damageBonusWithCharge;
 
+    public int DamagePerStorm =>
+    IsUpgraded
+        ? Data.upgradedDamagePerStorm
+        : Data.damagePerStorm;
+
     public CardInstance(CardData data, bool isUpgraded = false)
     {
         Data = data;

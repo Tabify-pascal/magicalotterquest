@@ -1759,7 +1759,10 @@ MonoBehaviour:
     amount: 4
     isUpgraded: 0
   - card: {fileID: 11400000, guid: ca37a843071e6004a9d6d1741f391113, type: 2}
-    amount: 2
+    amount: 1
+    isUpgraded: 0
+  - card: {fileID: 11400000, guid: 22eb30c4a52cdae449036674f217e5c8, type: 2}
+    amount: 1
     isUpgraded: 0
   startingMaxHealth: 10
 --- !u!1 &1200696158

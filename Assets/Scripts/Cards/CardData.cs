@@ -31,6 +31,10 @@ public class CardData : ScriptableObject
     [Min(0)] public int damageBonusWithCharge;
     [Min(0)] public int upgradedDamageBonusWithCharge;
 
+    [Header("Storm Damage")]
+    [Min(0)] public int damagePerStorm;
+    [Min(0)] public int upgradedDamagePerStorm;
+
     [Header("Description")]
     [TextArea]
     public string description;

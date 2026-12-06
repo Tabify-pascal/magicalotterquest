@@ -121,6 +121,9 @@ public class CardTargetingController : MonoBehaviour
             damage += card.DamageBonusWithCharge;
         }
 
+        damage += card.DamagePerStorm *
+          stormManager.CurrentStorm;
+
         // Play the appropriate player animation.
         if (card.Damage > 0)
         {
