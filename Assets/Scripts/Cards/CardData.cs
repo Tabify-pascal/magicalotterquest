@@ -34,6 +34,12 @@ public class CardData : ScriptableObject
     [Header("Storm Damage")]
     [Min(0)] public int damagePerStorm;
     [Min(0)] public int upgradedDamagePerStorm;
+    
+    [Header("Power")]
+    public PowerType powerType = PowerType.None;
+
+    [Min(0)] public int powerAmount;
+    [Min(0)] public int upgradedPowerAmount;
 
     [Header("Description")]
     [TextArea]

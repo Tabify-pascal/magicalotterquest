@@ -57,6 +57,7 @@ public class CardView : MonoBehaviour
     .Replace("{block}", Card.Block.ToString())
     .Replace("{charges}", Card.Charges.ToString())
     .Replace("{chargeBonus}", Card.DamageBonusWithCharge.ToString())
-    .Replace("{stormDamage}", Card.DamagePerStorm.ToString());
+    .Replace("{stormDamage}", Card.DamagePerStorm.ToString())
+    .Replace("{powerAmount}", Card.PowerAmount.ToString());
     }
 }

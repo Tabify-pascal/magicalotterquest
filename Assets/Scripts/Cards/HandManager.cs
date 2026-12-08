@@ -40,7 +40,10 @@ public class HandManager : MonoBehaviour
         if (!cardsInHand.Remove(cardView))
             return;
 
-        deckManager.Discard(cardView.Card);
+        if (cardView.Card.Type != CardType.Power)
+        {
+            deckManager.Discard(cardView.Card);
+        }
 
         Destroy(cardView.gameObject);
     }

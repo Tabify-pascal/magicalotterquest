@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 75e2f4d2923fc2d4c9aa05bf89aa1864, type: 3}
+  m_Name: FireBreathing
+  m_EditorClassIdentifier: Assembly-CSharp::PowerDefinition
+  powerType: 1
+  displayName: Firebreathing
+  icon: {fileID: 21300000, guid: c5ee1194ed5722d45b52e658c7373894, type: 3}
+  description: Charges deal extra damage.

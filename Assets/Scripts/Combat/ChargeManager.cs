@@ -7,10 +7,13 @@ public class ChargeManager : MonoBehaviour
     [SerializeField, Min(1)] private int maxCharges = 5;
     [SerializeField, Min(0)] private int chargeDamage = 1;
 
+    [Header("References")]
+    [SerializeField] private PowerManager powerManager;
+
     public int CurrentCharges { get; private set; }
 
     public int MaxCharges => maxCharges;
-    public int ChargeDamage => chargeDamage;
+    public int ChargeDamage => chargeDamage + powerManager.GetStacks(PowerType.FireBreathing);
 
     public event Action<int> OnChargesChanged;
 

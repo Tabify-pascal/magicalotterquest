@@ -14,6 +14,7 @@ public class CardTargetingController : MonoBehaviour
     [SerializeField] private HandManager handManager;
     [SerializeField] private StormManager stormManager;
     [SerializeField] private ChargeManager chargeManager;
+    [SerializeField] private PowerManager powerManager;
 
     private CardView selectedCard;
     private RectTransform selectedCharge;
@@ -125,11 +126,12 @@ public class CardTargetingController : MonoBehaviour
           stormManager.CurrentStorm;
 
         // Play the appropriate player animation.
-        if (card.Damage > 0)
+        if (damage > 0)
         {
             playerAnimator.PlaySpell();
         }
-        else if (card.Block > 0)
+        else if (card.Type == CardType.Power ||
+                 card.Block > 0)
         {
             playerAnimator.PlayBuff();
         }
@@ -166,14 +168,23 @@ public class CardTargetingController : MonoBehaviour
             chargeManager.GainCharges(card.Charges);
         }
 
+        // Activate power.
+        if (card.Type == CardType.Power &&
+            !turnManager.IsCombatOver)
+        {
+            powerManager.AddPower(
+                card.PowerType,
+                card.PowerAmount
+            );
+        }
+
         stormManager.RegisterCardPlayed();
 
         Debug.Log(
             $"Played {card.Name}: " +
-            $"{card.Damage} damage, " +
+            $"{damage} damage, " +
             $"{card.Block} block."
         );
-
 
         CancelSelection();
 
