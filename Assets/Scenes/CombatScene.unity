@@ -790,7 +790,14 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 44d0d8ca24c4bb340a31050b2d77f530, type: 2}
   - {fileID: 11400000, guid: ca37a843071e6004a9d6d1741f391113, type: 2}
   - {fileID: 11400000, guid: cc63cc75a067e124792d662150702334, type: 2}
+  - {fileID: 11400000, guid: 3e63db2648401cd4faad5cc96c4daaf4, type: 2}
+  - {fileID: 11400000, guid: 9661c96679ffed14a89cf885bcd41a1d, type: 2}
+  - {fileID: 11400000, guid: 22eb30c4a52cdae449036674f217e5c8, type: 2}
+  - {fileID: 11400000, guid: 44324617ace5b174f917fe0d614c32d9, type: 2}
   rewardCount: 3
+  commonWeight: 65
+  uncommonWeight: 30
+  rareWeight: 5
 --- !u!4 &433392332
 Transform:
   m_ObjectHideFlags: 0

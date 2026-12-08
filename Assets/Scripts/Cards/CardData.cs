@@ -11,6 +11,7 @@ public class CardData : ScriptableObject
     public Sprite artwork;
     public CardType cardType = CardType.Attack;
     public CardTargetType targetType = CardTargetType.Enemy;
+    public CardRarity rarity = CardRarity.Common;
 
     [Header("Energy")]
     [Min(0)] public int energyCost = 1;
