@@ -11,6 +11,7 @@ public class CardData : ScriptableObject
     public Sprite artwork;
     public CardType cardType = CardType.Attack;
     public CardTargetType targetType = CardTargetType.Enemy;
+    public CardRarity rarity = CardRarity.Common;
 
     [Header("Energy")]
     [Min(0)] public int energyCost = 1;
@@ -34,6 +35,12 @@ public class CardData : ScriptableObject
     [Header("Storm Damage")]
     [Min(0)] public int damagePerStorm;
     [Min(0)] public int upgradedDamagePerStorm;
+    
+    [Header("Power")]
+    public PowerType powerType = PowerType.None;
+
+    [Min(0)] public int powerAmount;
+    [Min(0)] public int upgradedPowerAmount;
 
     [Header("Description")]
     [TextArea]

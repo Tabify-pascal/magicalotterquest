@@ -415,6 +415,50 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &209833324
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 209833326}
+  - component: {fileID: 209833325}
+  m_Layer: 0
+  m_Name: PowerManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &209833325
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 209833324}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eed4fd8f6fd000842970529d07dd2c88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PowerManager
+--- !u!4 &209833326
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 209833324}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 442126955}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &263052564
 GameObject:
   m_ObjectHideFlags: 0
@@ -471,7 +515,7 @@ GameObject:
   - component: {fileID: 378185379}
   - component: {fileID: 378185380}
   m_Layer: 0
-  m_Name: ChargeManager.cs
+  m_Name: ChargeManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -506,6 +550,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ChargeManager
   maxCharges: 5
   chargeDamage: 1
+  powerManager: {fileID: 209833325}
 --- !u!114 &378185380
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -745,7 +790,14 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 44d0d8ca24c4bb340a31050b2d77f530, type: 2}
   - {fileID: 11400000, guid: ca37a843071e6004a9d6d1741f391113, type: 2}
   - {fileID: 11400000, guid: cc63cc75a067e124792d662150702334, type: 2}
+  - {fileID: 11400000, guid: 3e63db2648401cd4faad5cc96c4daaf4, type: 2}
+  - {fileID: 11400000, guid: 9661c96679ffed14a89cf885bcd41a1d, type: 2}
+  - {fileID: 11400000, guid: 22eb30c4a52cdae449036674f217e5c8, type: 2}
+  - {fileID: 11400000, guid: 44324617ace5b174f917fe0d614c32d9, type: 2}
   rewardCount: 3
+  commonWeight: 65
+  uncommonWeight: 30
+  rareWeight: 5
 --- !u!4 &433392332
 Transform:
   m_ObjectHideFlags: 0
@@ -805,6 +857,7 @@ MonoBehaviour:
   handManager: {fileID: 1002073289}
   stormManager: {fileID: 263052566}
   chargeManager: {fileID: 378185379}
+  powerManager: {fileID: 209833325}
 --- !u!4 &442126955
 Transform:
   m_ObjectHideFlags: 0
@@ -823,6 +876,7 @@ Transform:
   - {fileID: 452526234}
   - {fileID: 263052565}
   - {fileID: 378185378}
+  - {fileID: 209833326}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &442126956
@@ -1707,6 +1761,86 @@ MonoBehaviour:
   cardPrefab: {fileID: 7582555282855295650, guid: 33fa36be65565e548a80652b5b6ce863, type: 3}
   handContainer: {fileID: 73351705}
   targetingController: {fileID: 442126954}
+--- !u!1 &1054519245
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1054519246}
+  - component: {fileID: 1054519248}
+  - component: {fileID: 1054519247}
+  m_Layer: 5
+  m_Name: PowerUI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1054519246
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1054519245}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1337020194}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -288, y: -158}
+  m_SizeDelta: {x: 110, y: 24}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1054519247
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1054519245}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 49d70b063cbae2e4db5b8413eeb31bcb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PowerUI
+  powerManager: {fileID: 209833325}
+  powerIconPrefab: {fileID: 2545568240042616439, guid: 95b59ab93e0d4b24c97f9adb6eab4730, type: 3}
+  iconContainer: {fileID: 1054519246}
+  powerDefinitions:
+  - {fileID: 11400000, guid: 60f455aff5745bb4cbeeefc5d3b94c5a, type: 2}
+--- !u!114 &1054519248
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1054519245}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30649d3a9faa99c48a7b1166b86bf2a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.HorizontalLayoutGroup
+  m_Padding:
+    m_Left: 0
+    m_Right: 0
+    m_Top: 0
+    m_Bottom: 0
+  m_ChildAlignment: 3
+  m_Spacing: 4
+  m_ChildForceExpandWidth: 0
+  m_ChildForceExpandHeight: 0
+  m_ChildControlWidth: 0
+  m_ChildControlHeight: 0
+  m_ChildScaleWidth: 0
+  m_ChildScaleHeight: 0
+  m_ReverseArrangement: 0
 --- !u!1 &1083997089
 GameObject:
   m_ObjectHideFlags: 0
@@ -1753,7 +1887,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RunManager
   startingDeck:
   - card: {fileID: 11400000, guid: 3e63db2648401cd4faad5cc96c4daaf4, type: 2}
-    amount: 4
+    amount: 3
     isUpgraded: 0
   - card: {fileID: 11400000, guid: 44324617ace5b174f917fe0d614c32d9, type: 2}
     amount: 4
@@ -1762,6 +1896,9 @@ MonoBehaviour:
     amount: 1
     isUpgraded: 0
   - card: {fileID: 11400000, guid: 22eb30c4a52cdae449036674f217e5c8, type: 2}
+    amount: 1
+    isUpgraded: 0
+  - card: {fileID: 11400000, guid: 5b5fa1b0c2dc1df4580b75514448ba05, type: 2}
     amount: 1
     isUpgraded: 0
   startingMaxHealth: 10
@@ -2331,6 +2468,7 @@ RectTransform:
   - {fileID: 904565957}
   - {fileID: 433072026}
   - {fileID: 1361315875}
+  - {fileID: 1054519246}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}

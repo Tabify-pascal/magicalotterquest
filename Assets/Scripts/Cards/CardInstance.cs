@@ -34,6 +34,13 @@ public class CardInstance
         ? Data.upgradedDamagePerStorm
         : Data.damagePerStorm;
 
+    public PowerType PowerType => Data.powerType;
+
+    public int PowerAmount =>
+        IsUpgraded
+            ? Data.upgradedPowerAmount
+            : Data.powerAmount;
+
     public CardInstance(CardData data, bool isUpgraded = false)
     {
         Data = data;
