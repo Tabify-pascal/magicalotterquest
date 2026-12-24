@@ -76,14 +76,15 @@ public class EncounterSpawner : MonoBehaviour
                 Destroy(enemyObject);
                 continue;
             }
-            
+
             enemyObject.transform.localPosition = enemyController.SpawnOffset;
 
             enemyController.Initialize(
-                entry.enemy,
-                player,
-                playerAnimator
-            );
+            entry.enemy,
+            player,
+            playerAnimator,
+            entry.behaviourOverride
+        );
 
             spawnedEnemies.Add(enemyController);
         }

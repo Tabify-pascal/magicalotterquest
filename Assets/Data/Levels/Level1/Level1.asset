@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d761b82ec19a49447af85392ebff2abd, type: 3}
+  m_Name: Level1
+  m_EditorClassIdentifier: Assembly-CSharp::LevelData
+  levelName: Level 1
+  mapTemplates:
+  - {fileID: 11400000, guid: d270906aee31bfe4a9ae171480a02c38, type: 2}
+  normalEncounters:
+  - {fileID: 11400000, guid: d0f1145a9cb24b54bbf915d561d64e44, type: 2}
+  - {fileID: 11400000, guid: 8f9771bfbc42008498b12a3884a0a04c, type: 2}
+  - {fileID: 11400000, guid: 421adc3aec641bc4eac2803c2220bf98, type: 2}
+  eliteEncounters:
+  - {fileID: 11400000, guid: 1db02b6480dd19f4e98439f46fa619e8, type: 2}
+  bossEncounters:
+  - {fileID: 11400000, guid: 8f9771bfbc42008498b12a3884a0a04c, type: 2}

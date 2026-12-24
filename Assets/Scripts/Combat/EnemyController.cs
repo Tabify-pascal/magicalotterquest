@@ -18,6 +18,7 @@ public class EnemyController : MonoBehaviour
 
     private Combatant combatant;
     private CombatAnimator combatAnimator;
+    private EnemyBehaviourData behaviourOverride;
 
     public Combatant Combatant => combatant;
     public CombatAnimator CombatAnimator => combatAnimator;
@@ -32,15 +33,17 @@ public class EnemyController : MonoBehaviour
     }
 
     public void Initialize(
-        EnemyData data,
-        Combatant player,
-        CombatAnimator playerAnimator
-    )
+    EnemyData data,
+    Combatant player,
+    CombatAnimator playerAnimator,
+    EnemyBehaviourData behaviourOverride = null
+)
     {
         Data = data;
 
         this.player = player;
         this.playerAnimator = playerAnimator;
+        this.behaviourOverride = behaviourOverride;
 
         combatant.InitializeHealth(
             data.maxHealth,
@@ -57,9 +60,12 @@ public class EnemyController : MonoBehaviour
         if (!IsAlive)
             return;
 
-        currentIntents.AddRange(
-            Data.GetIntents(diceRoll)
-        );
+        IReadOnlyList<EnemyIntent> intents =
+            behaviourOverride != null
+                ? behaviourOverride.GetIntents(diceRoll)
+                : Data.GetIntents(diceRoll);
+
+        currentIntents.AddRange(intents);
 
         intentUI.ShowIntents(currentIntents);
 
