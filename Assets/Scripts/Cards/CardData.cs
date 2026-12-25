@@ -12,6 +12,7 @@ public class CardData : ScriptableObject
     public CardType cardType = CardType.Attack;
     public CardTargetType targetType = CardTargetType.Enemy;
     public CardRarity rarity = CardRarity.Common;
+    public CardColor color = CardColor.Colorless;
 
     [Header("Energy")]
     [Min(0)] public int energyCost = 1;

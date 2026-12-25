@@ -26,7 +26,6 @@ public class TurnManager : MonoBehaviour
 
     [Header("Encounter")]
     [SerializeField] private EncounterSpawner encounterSpawner;
-    [SerializeField] private EncounterData encounter;
 
     [Header("Rewards")]
     [SerializeField] private CardRewardManager cardRewardManager;
@@ -63,6 +62,14 @@ public class TurnManager : MonoBehaviour
             run.MaxHealth,
             run.CurrentHealth
         );
+
+        EncounterData encounter = run.GetNextEncounter();
+
+        if (encounter == null)
+        {
+            Debug.LogError("Could not start encounter.");
+            return;
+        }
 
         encounterSpawner.SpawnEncounter(encounter);
 

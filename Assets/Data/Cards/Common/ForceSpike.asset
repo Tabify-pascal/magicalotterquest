@@ -16,9 +16,20 @@ MonoBehaviour:
   artwork: {fileID: 21300000, guid: cd49f70e2e5abbe4f8be0ac21d062b0a, type: 3}
   cardType: 0
   targetType: 0
+  rarity: 1
+  color: 2
   energyCost: 1
   damage: 1
   upgradedDamage: 2
   block: 1
   upgradedBlock: 2
-  description: 'Deal {damage} damage. Gain {block} block. '
+  charges: 0
+  upgradedCharges: 0
+  damageBonusWithCharge: 0
+  upgradedDamageBonusWithCharge: 0
+  damagePerStorm: 0
+  upgradedDamagePerStorm: 0
+  powerType: 0
+  powerAmount: 0
+  upgradedPowerAmount: 0
+  description: "Deal {damage} damage. \nGain {block} block. "

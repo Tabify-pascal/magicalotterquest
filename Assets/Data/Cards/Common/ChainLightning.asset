@@ -16,6 +16,8 @@ MonoBehaviour:
   artwork: {fileID: 21300000, guid: 84527d828b3d99b429fb379c2a8f14fd, type: 3}
   cardType: 0
   targetType: 0
+  rarity: 1
+  color: 4
   energyCost: 0
   damage: 1
   upgradedDamage: 2
@@ -25,4 +27,9 @@ MonoBehaviour:
   upgradedCharges: 0
   damageBonusWithCharge: 1
   upgradedDamageBonusWithCharge: 1
-  description: 'Deal {damage} damage. + 1 damage if you have a charge. '
+  damagePerStorm: 0
+  upgradedDamagePerStorm: 0
+  powerType: 0
+  powerAmount: 0
+  upgradedPowerAmount: 0
+  description: "Deal {damage} damage. \n+ 1 damage if you have a charge. "

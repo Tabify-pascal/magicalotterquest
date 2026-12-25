@@ -6,6 +6,9 @@ public class CardInstance
     public string Name => Data.cardName + (IsUpgraded ? "+" : "");
 
     public CardType Type => Data.cardType;
+    public CardColor Color => Data.color;
+
+    public CardRarity Rarity => Data.rarity;
 
     public CardTargetType TargetType => Data.targetType;
 

@@ -188,9 +188,7 @@ public class CardRewardManager : MonoBehaviour
 
     private void ContinueRun()
     {
-        SceneManager.LoadScene(
-            SceneManager.GetActiveScene().name
-        );
+        SceneManager.LoadScene("WorldMap");
     }
 
     private void CloseRewards()
