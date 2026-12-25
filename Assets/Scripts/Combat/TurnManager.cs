@@ -9,7 +9,8 @@ public enum TurnState
     Enemy,
     Victory,
     Defeat,
-    StartingTurn
+    StartingTurn,
+    SelectingCards
 }
 
 public class TurnManager : MonoBehaviour
@@ -38,6 +39,7 @@ public class TurnManager : MonoBehaviour
     [SerializeField, Min(1)] private int cardsPerTurn = 5;
     [SerializeField, Min(0f)] private float diceRollDelay = 0.65f;
     [SerializeField] private ChargeManager chargeManager;
+    [SerializeField] private CardSearchManager cardSearchManager;
 
     private readonly List<EnemyController> enemies = new();
     private readonly HashSet<EnemyController> defeatedEnemies = new();
@@ -276,6 +278,7 @@ public class TurnManager : MonoBehaviour
     private void FinishCombat()
     {
         StopAllCoroutines();
+        cardSearchManager.CancelSearch();
 
         targetingController.CancelSelection();
 
@@ -285,5 +288,29 @@ public class TurnManager : MonoBehaviour
         }
 
         endTurnButton.interactable = false;
+    }
+
+    public bool BeginCardSelection()
+    {
+        if (!IsPlayerTurn)
+            return false;
+
+        CurrentState = TurnState.SelectingCards;
+
+        endTurnButton.interactable = false;
+
+        targetingController.CancelSelection();
+
+        return true;
+    }
+
+    public void EndCardSelection()
+    {
+        if (CurrentState != TurnState.SelectingCards)
+            return;
+
+        CurrentState = TurnState.Player;
+
+        endTurnButton.interactable = true;
     }
 }

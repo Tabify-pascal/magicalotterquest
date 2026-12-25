@@ -15,6 +15,7 @@ public class CardTargetingController : MonoBehaviour
     [SerializeField] private StormManager stormManager;
     [SerializeField] private ChargeManager chargeManager;
     [SerializeField] private PowerManager powerManager;
+    [SerializeField] private CardSearchManager cardSearchManager;
 
     private CardView selectedCard;
     private RectTransform selectedCharge;
@@ -189,6 +190,12 @@ public class CardTargetingController : MonoBehaviour
         CancelSelection();
 
         handManager.PlayCard(playedCard);
+
+        // Search the draw pile.
+        if (card.SearchAmount > 0 && !turnManager.IsCombatOver)
+        {
+            cardSearchManager.StartSearch(card.SearchAmount);
+        }
     }
 
     public void CancelSelection()

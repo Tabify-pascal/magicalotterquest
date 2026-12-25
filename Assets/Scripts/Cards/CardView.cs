@@ -115,6 +115,10 @@ public class CardView : MonoBehaviour
             .Replace(
                 "{powerAmount}",
                 Card.PowerAmount.ToString()
+            )
+            .Replace(
+                "{search}",
+                Card.SearchAmount.ToString()
             );
     }
 
