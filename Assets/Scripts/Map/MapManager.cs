@@ -262,7 +262,7 @@ public class MapManager : MonoBehaviour
                 break;
 
             case MapNodeType.Campfire:
-                Debug.Log("Campfire - Coming soon!");
+                SceneManager.LoadScene("Campfire");
                 break;
 
             case MapNodeType.Shop:

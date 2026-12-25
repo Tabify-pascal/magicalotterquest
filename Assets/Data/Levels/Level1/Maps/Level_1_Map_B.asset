@@ -1,0 +1,168 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d34086d72f03fee489c86d5b0ea2b3cc, type: 3}
+  m_Name: Level_1_Map_B
+  m_EditorClassIdentifier: Assembly-CSharp::MapTemplateData
+  templateName: Level_1_Map_B
+  width: 100
+  height: 22
+  nodes:
+  - id: 0
+    tilePosition: {x: 3, y: 10}
+    options:
+    - type: 0
+      weight: 1
+    nextNodeIds: 01000000i
+  - id: 1
+    tilePosition: {x: 12, y: 10}
+    options:
+    - type: 1
+      weight: 1
+    nextNodeIds: 020000000300000004000000i
+  - id: 2
+    tilePosition: {x: 21, y: 16}
+    options:
+    - type: 3
+      weight: 1
+    nextNodeIds: 0500000006000000i
+  - id: 3
+    tilePosition: {x: 21, y: 10}
+    options:
+    - type: 3
+      weight: 60
+    - type: 1
+      weight: 40
+    nextNodeIds: 06000000i
+  - id: 4
+    tilePosition: {x: 21, y: 4}
+    options:
+    - type: 1
+      weight: 1
+    nextNodeIds: 0600000007000000i
+  - id: 5
+    tilePosition: {x: 30, y: 16}
+    options:
+    - type: 1
+      weight: 1
+    nextNodeIds: 08000000i
+  - id: 6
+    tilePosition: {x: 30, y: 10}
+    options:
+    - type: 1
+      weight: 1
+    nextNodeIds: 08000000090000000a000000i
+  - id: 7
+    tilePosition: {x: 30, y: 4}
+    options:
+    - type: 4
+      weight: 1
+    nextNodeIds: 0a000000i
+  - id: 8
+    tilePosition: {x: 39, y: 15}
+    options:
+    - type: 5
+      weight: 1
+    nextNodeIds: 0b000000i
+  - id: 9
+    tilePosition: {x: 39, y: 10}
+    options:
+    - type: 3
+      weight: 60
+    - type: 1
+      weight: 40
+    nextNodeIds: 0b0000000c000000i
+  - id: 10
+    tilePosition: {x: 39, y: 4}
+    options:
+    - type: 2
+      weight: 1
+    nextNodeIds: 0c000000i
+  - id: 11
+    tilePosition: {x: 48, y: 14}
+    options:
+    - type: 6
+      weight: 1
+    nextNodeIds: 0d0000000e000000i
+  - id: 12
+    tilePosition: {x: 48, y: 6}
+    options:
+    - type: 6
+      weight: 1
+    nextNodeIds: 0e0000000f000000i
+  - id: 13
+    tilePosition: {x: 58, y: 16}
+    options:
+    - type: 1
+      weight: 1
+    nextNodeIds: 10000000i
+  - id: 14
+    tilePosition: {x: 58, y: 10}
+    options:
+    - type: 1
+      weight: 1
+    nextNodeIds: 100000001100000012000000i
+  - id: 15
+    tilePosition: {x: 58, y: 4}
+    options:
+    - type: 1
+      weight: 1
+    nextNodeIds: 12000000i
+  - id: 16
+    tilePosition: {x: 68, y: 16}
+    options:
+    - type: 2
+      weight: 1
+    nextNodeIds: 1300000014000000i
+  - id: 17
+    tilePosition: {x: 68, y: 10}
+    options:
+    - type: 3
+      weight: 60
+    - type: 1
+      weight: 40
+    nextNodeIds: 14000000i
+  - id: 18
+    tilePosition: {x: 68, y: 4}
+    options:
+    - type: 5
+      weight: 1
+    nextNodeIds: 1400000015000000i
+  - id: 19
+    tilePosition: {x: 78, y: 16}
+    options:
+    - type: 4
+      weight: 1
+    nextNodeIds: 16000000i
+  - id: 20
+    tilePosition: {x: 78, y: 10}
+    options:
+    - type: 1
+      weight: 1
+    nextNodeIds: 16000000i
+  - id: 21
+    tilePosition: {x: 78, y: 4}
+    options:
+    - type: 3
+      weight: 1
+    nextNodeIds: 16000000i
+  - id: 22
+    tilePosition: {x: 87, y: 10}
+    options:
+    - type: 5
+      weight: 1
+    nextNodeIds: 17000000i
+  - id: 23
+    tilePosition: {x: 96, y: 10}
+    options:
+    - type: 7
+      weight: 1
+    nextNodeIds: 

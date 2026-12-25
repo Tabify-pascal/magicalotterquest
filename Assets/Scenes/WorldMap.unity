@@ -131,7 +131,7 @@ GameObject:
   - component: {fileID: 151748305}
   - component: {fileID: 151748304}
   m_Layer: 5
-  m_Name: CameraViewPoint
+  m_Name: CameraViewPort
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

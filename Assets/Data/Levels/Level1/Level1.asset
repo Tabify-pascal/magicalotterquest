@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   levelName: Level 1
   mapTemplates:
-  - {fileID: 11400000, guid: d270906aee31bfe4a9ae171480a02c38, type: 2}
+  - {fileID: 11400000, guid: bbffe0eeba7921140996e0f320e1f5a3, type: 2}
   normalEncounters:
   - {fileID: 11400000, guid: d0f1145a9cb24b54bbf915d561d64e44, type: 2}
   - {fileID: 11400000, guid: 8f9771bfbc42008498b12a3884a0a04c, type: 2}

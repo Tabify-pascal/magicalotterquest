@@ -179,4 +179,23 @@ public class RunManager : MonoBehaviour
 
         return CurrentMap;
     }
+
+    public int Heal(int amount)
+    {
+        if (amount <= 0 || CurrentHealth <= 0)
+            return 0;
+
+        int previousHealth = CurrentHealth;
+
+        SetCurrentHealth(CurrentHealth + amount);
+
+        int healed = CurrentHealth - previousHealth;
+
+        Debug.Log(
+            $"Healed {healed} HP. " +
+            $"Current HP: {CurrentHealth}/{MaxHealth}"
+        );
+
+        return healed;
+    }
 }
