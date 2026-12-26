@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using System;
 
 public class RunManager : MonoBehaviour
 {
@@ -27,6 +28,7 @@ public class RunManager : MonoBehaviour
 
     [Header("Player Stats")]
     [SerializeField, Min(1)] private int startingMaxHealth = 10;
+    [SerializeField, Min(0)] private int startingGold = 0;
 
     private readonly List<CardInstance> deck = new();
 
@@ -34,7 +36,11 @@ public class RunManager : MonoBehaviour
 
     public int MaxHealth { get; private set; }
     public int CurrentHealth { get; private set; }
+    public int Gold { get; private set; }
     public int CombatsWon { get; private set; }
+    public event Action<int, int> OnHealthChanged;
+    public event Action<int> OnGoldChanged;
+    public event Action<int> OnDeckSizeChanged;
 
     private void Awake()
     {
@@ -63,6 +69,7 @@ public class RunManager : MonoBehaviour
         MaxHealth = startingMaxHealth;
         CurrentHealth = MaxHealth;
         CombatsWon = 0;
+        Gold = startingGold;
 
         foreach (StartingDeckEntry entry in startingDeck)
         {
@@ -78,6 +85,10 @@ public class RunManager : MonoBehaviour
             }
         }
 
+        OnHealthChanged?.Invoke(CurrentHealth, MaxHealth);
+        OnGoldChanged?.Invoke(Gold);
+        OnDeckSizeChanged?.Invoke(deck.Count);
+
         Debug.Log($"New run started with {deck.Count} cards.");
     }
 
@@ -88,12 +99,21 @@ public class RunManager : MonoBehaviour
 
         deck.Add(card);
 
+        OnDeckSizeChanged?.Invoke(deck.Count);
+
         Debug.Log($"Added {card.Name}. Deck size: {deck.Count}");
     }
 
     public void SetCurrentHealth(int health)
     {
-        CurrentHealth = Mathf.Clamp(health, 0, MaxHealth);
+        int newHealth = Mathf.Clamp(health, 0, MaxHealth);
+
+        if (CurrentHealth == newHealth)
+            return;
+
+        CurrentHealth = newHealth;
+
+        OnHealthChanged?.Invoke(CurrentHealth, MaxHealth);
     }
 
     public void RegisterVictory()
@@ -198,4 +218,36 @@ public class RunManager : MonoBehaviour
 
         return healed;
     }
+
+    public void AddGold(int amount)
+    {
+        if (amount <= 0)
+            return;
+
+        Gold += amount;
+
+        OnGoldChanged?.Invoke(Gold);
+
+        Debug.Log($"Gained {amount} gold. Total: {Gold}");
+    }
+
+    public bool CanAfford(int amount)
+    {
+        return amount >= 0 && Gold >= amount;
+    }
+
+    public bool TrySpendGold(int amount)
+    {
+        if (!CanAfford(amount))
+            return false;
+
+        Gold -= amount;
+
+        OnGoldChanged?.Invoke(Gold);
+
+        Debug.Log($"Spent {amount} gold. Remaining: {Gold}");
+
+        return true;
+    }
+
 }

@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 57c7a3f26d6540447afce44e8ab06dfa
+guid: 15c48830395956b4bbf6ca59c3415c83
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1421764699099136351
-    second: energy_orb_smooth_96x96_0
+      213: -6391463045924653175
+    second: demonic_tutor_108x74_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -98,30 +98,17 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: WebGL
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: energy_orb_smooth_96x96_0
+      name: demonic_tutor_108x74_0
       rect:
         serializedVersion: 2
-        x: 7
-        y: 3
-        width: 82
-        height: 91
+        x: 0
+        y: 0
+        width: 108
+        height: 74
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1ae710cf980e44ce0800000000000000
-      internalID: -1421764699099136351
+      spriteID: 987ff902936fc47a0800000000000000
+      internalID: -6391463045924653175
       vertices: []
       indices: 
       edges: []
@@ -150,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      energy_orb_smooth_96x96_0: -1421764699099136351
+      demonic_tutor_108x74_0: -6391463045924653175
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

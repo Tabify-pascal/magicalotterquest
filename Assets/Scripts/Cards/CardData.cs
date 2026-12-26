@@ -25,6 +25,15 @@ public class CardData : ScriptableObject
     [Min(0)] public int block;
     [Min(0)] public int upgradedBlock;
 
+    [Header("Keywords")]
+    public bool exhaust;
+
+    [Header("Power")]
+    public PowerType powerType = PowerType.None;
+
+    [Min(0)] public int powerAmount;
+    [Min(0)] public int upgradedPowerAmount;
+
     [Header("Charges")]
     [Min(0)] public int charges;
     [Min(0)] public int upgradedCharges;
@@ -36,12 +45,12 @@ public class CardData : ScriptableObject
     [Header("Storm Damage")]
     [Min(0)] public int damagePerStorm;
     [Min(0)] public int upgradedDamagePerStorm;
-    
-    [Header("Power")]
-    public PowerType powerType = PowerType.None;
 
-    [Min(0)] public int powerAmount;
-    [Min(0)] public int upgradedPowerAmount;
+    [Header("Search")]
+    [Min(0)] public int searchAmount;
+    [Min(0)] public int upgradedSearchAmount;
+
+    
 
     [Header("Description")]
     [TextArea]

@@ -5,14 +5,21 @@ public class DeckManager : MonoBehaviour
 {
     private readonly List<CardInstance> drawPile = new();
     private readonly List<CardInstance> discardPile = new();
+    private readonly List<CardInstance> exhaustPile = new();
 
     public int DrawPileCount => drawPile.Count;
     public int DiscardPileCount => discardPile.Count;
+    public int ExhaustPileCount => exhaustPile.Count;
+
+    public IReadOnlyList<CardInstance> DrawPile => drawPile;
+    public IReadOnlyList<CardInstance> DiscardPile => discardPile;
+    public IReadOnlyList<CardInstance> ExhaustPile => exhaustPile;
 
     public void InitializeDeck()
     {
         drawPile.Clear();
         discardPile.Clear();
+        exhaustPile.Clear();
 
         foreach (CardInstance card in RunManager.Instance.Deck)
         {
@@ -48,12 +55,38 @@ public class DeckManager : MonoBehaviour
         return card;
     }
 
+    public bool RemoveFromDrawPile(CardInstance card)
+    {
+        if (card == null)
+            return false;
+
+        return drawPile.Remove(card);
+    }
+
+    public void ShuffleDrawPile()
+    {
+        Shuffle(drawPile);
+    }
+
     public void Discard(CardInstance card)
     {
         if (card == null)
             return;
 
         discardPile.Add(card);
+    }
+
+    public void Exhaust(CardInstance card)
+    {
+        if (card == null)
+            return;
+
+        exhaustPile.Add(card);
+
+        Debug.Log(
+            $"Exhausted {card.Name}. " +
+            $"Exhaust pile: {exhaustPile.Count}"
+        );
     }
 
     private void Shuffle(List<CardInstance> cards)

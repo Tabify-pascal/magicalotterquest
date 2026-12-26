@@ -22,6 +22,8 @@ public class CardInstance
         ? Data.upgradedBlock
         : Data.block;
 
+    public bool Exhaust => Data.exhaust;
+
     public int Charges =>
         IsUpgraded
             ? Data.upgradedCharges
@@ -36,6 +38,12 @@ public class CardInstance
     IsUpgraded
         ? Data.upgradedDamagePerStorm
         : Data.damagePerStorm;
+
+    public int SearchAmount =>
+    IsUpgraded
+        ? Data.upgradedSearchAmount
+        : Data.searchAmount;
+
 
     public PowerType PowerType => Data.powerType;
 
