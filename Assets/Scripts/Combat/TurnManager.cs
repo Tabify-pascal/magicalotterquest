@@ -10,7 +10,8 @@ public enum TurnState
     Victory,
     Defeat,
     StartingTurn,
-    SelectingCards
+    SelectingCards,
+    ViewingCards
 }
 
 public class TurnManager : MonoBehaviour
@@ -84,6 +85,7 @@ public class TurnManager : MonoBehaviour
         }
 
         player.OnDeath += HandlePlayerDeath;
+        player.OnHealthChanged += HandlePlayerHealthChanged;
 
         foreach (EnemyController enemy in enemies)
         {
@@ -106,6 +108,7 @@ public class TurnManager : MonoBehaviour
         if (player != null)
         {
             player.OnDeath -= HandlePlayerDeath;
+            player.OnHealthChanged -= HandlePlayerHealthChanged;
         }
 
         foreach (EnemyController enemy in enemies)
@@ -307,6 +310,35 @@ public class TurnManager : MonoBehaviour
     public void EndCardSelection()
     {
         if (CurrentState != TurnState.SelectingCards)
+            return;
+
+        CurrentState = TurnState.Player;
+
+        endTurnButton.interactable = true;
+    }
+
+    private void HandlePlayerHealthChanged(int current, int max)
+    {
+        RunManager.Instance.SetCurrentHealth(current);
+    }
+
+    public bool BeginViewingCards()
+    {
+        if (!IsPlayerTurn)
+            return false;
+
+        CurrentState = TurnState.ViewingCards;
+
+        endTurnButton.interactable = false;
+
+        targetingController.CancelSelection();
+
+        return true;
+    }
+
+    public void EndViewingCards()
+    {
+        if (CurrentState != TurnState.ViewingCards)
             return;
 
         CurrentState = TurnState.Player;
