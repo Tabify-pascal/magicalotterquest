@@ -31,8 +31,7 @@ public class CardSearchManager : MonoBehaviour
 
         remainingSelections = Mathf.Min(
             amount,
-            deckManager.DrawPileCount,
-            handManager.AvailableSpace
+            deckManager.DrawPileCount
         );
 
         if (remainingSelections <= 0)
@@ -73,12 +72,6 @@ public class CardSearchManager : MonoBehaviour
         if (cardView == null || cardView.Card == null)
             return;
 
-        if (handManager.AvailableSpace <= 0)
-        {
-            FinishSearch();
-            return;
-        }
-
         CardInstance card = cardView.Card;
 
         if (!deckManager.RemoveFromDrawPile(card))
@@ -94,8 +87,7 @@ public class CardSearchManager : MonoBehaviour
         );
 
         if (remainingSelections <= 0 ||
-            deckManager.DrawPileCount == 0 ||
-            handManager.AvailableSpace == 0)
+            deckManager.DrawPileCount == 0)
         {
             FinishSearch();
             return;

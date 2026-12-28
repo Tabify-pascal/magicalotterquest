@@ -38,6 +38,10 @@ public class CardData : ScriptableObject
     [Min(0)] public int charges;
     [Min(0)] public int upgradedCharges;
 
+    [Header("Card Draw")]
+    [Min(0)] public int draw;
+    [Min(0)] public int upgradedDraw;
+
     [Header("Conditional Damage")]
     [Min(0)] public int damageBonusWithCharge;
     [Min(0)] public int upgradedDamageBonusWithCharge;

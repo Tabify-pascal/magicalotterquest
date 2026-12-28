@@ -39,6 +39,10 @@ public class CardInstance
         ? Data.upgradedDamagePerStorm
         : Data.damagePerStorm;
 
+    public int Draw => IsUpgraded
+    ? Data.upgradedDraw
+    : Data.draw;
+    
     public int SearchAmount =>
     IsUpgraded
         ? Data.upgradedSearchAmount
