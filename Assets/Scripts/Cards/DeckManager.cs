@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using System;
 
 public class DeckManager : MonoBehaviour
 {
@@ -10,6 +11,7 @@ public class DeckManager : MonoBehaviour
     public int DrawPileCount => drawPile.Count;
     public int DiscardPileCount => discardPile.Count;
     public int ExhaustPileCount => exhaustPile.Count;
+    public event Action OnPilesChanged;
 
     public IReadOnlyList<CardInstance> DrawPile => drawPile;
     public IReadOnlyList<CardInstance> DiscardPile => discardPile;
@@ -30,6 +32,7 @@ public class DeckManager : MonoBehaviour
         }
 
         Shuffle(drawPile);
+        OnPilesChanged?.Invoke();
 
         Debug.Log($"Deck initialized with {drawPile.Count} cards.");
     }
@@ -51,16 +54,19 @@ public class DeckManager : MonoBehaviour
 
         CardInstance card = drawPile[lastIndex];
         drawPile.RemoveAt(lastIndex);
+        OnPilesChanged?.Invoke();
 
         return card;
     }
 
     public bool RemoveFromDrawPile(CardInstance card)
     {
-        if (card == null)
+        if (!drawPile.Remove(card))
             return false;
 
-        return drawPile.Remove(card);
+        OnPilesChanged?.Invoke();
+
+        return true;
     }
 
     public void ShuffleDrawPile()
@@ -74,6 +80,7 @@ public class DeckManager : MonoBehaviour
             return;
 
         discardPile.Add(card);
+        OnPilesChanged?.Invoke();
     }
 
     public void Exhaust(CardInstance card)
@@ -82,6 +89,7 @@ public class DeckManager : MonoBehaviour
             return;
 
         exhaustPile.Add(card);
+        OnPilesChanged?.Invoke();
 
         Debug.Log(
             $"Exhausted {card.Name}. " +
@@ -93,7 +101,7 @@ public class DeckManager : MonoBehaviour
     {
         for (int i = cards.Count - 1; i > 0; i--)
         {
-            int randomIndex = Random.Range(0, i + 1);
+            int randomIndex = UnityEngine.Random.Range(0, i + 1);
 
             (cards[i], cards[randomIndex]) =
                 (cards[randomIndex], cards[i]);

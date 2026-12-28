@@ -7,34 +7,43 @@ using UnityEngine.UI;
 
 public class CardPileViewer : MonoBehaviour
 {
-    [Header("UI")]
+    [Header("References")]
     [SerializeField] private GameObject pilePanel;
     [SerializeField] private DeckView deckView;
-    [SerializeField] private TMP_Text titleText;
-    [SerializeField] private Button closeButton;
-
-    [Header("HUD")]
-    [SerializeField] private Button deckButton;
-
-    [Header("Combat References")]
     [SerializeField] private DeckManager deckManager;
     [SerializeField] private TurnManager turnManager;
 
-    [Header("Combat Buttons")]
+    [Header("Open Buttons")]
+    [SerializeField] private Button deckButton;
     [SerializeField] private Button drawButton;
     [SerializeField] private Button discardButton;
-    [SerializeField] private Button exhaustButton;
+
+    [Header("Navigation")]
+    [SerializeField] private Button deckTab;
+    [SerializeField] private Button drawTab;
+    [SerializeField] private Button discardTab;
+    [SerializeField] private Button exhaustTab;
+    [SerializeField] private Button closeButton;
+
+    [Header("Navigation Artwork")]
+    [SerializeField] private Sprite normalSprite;
+    [SerializeField] private Sprite selectedSprite;
+
+    [Header("Navigation Colors")]
+    [SerializeField] private Color normalColor = Color.white;
+
+    [SerializeField] private Color selectedColor =
+        new Color32(255, 227, 151, 255);
 
     private CardPileType currentPile;
 
-    public bool IsOpen { get; private set; }
+    public bool IsOpen => pilePanel.activeSelf;
 
     private void Awake()
     {
         pilePanel.SetActive(false);
 
-        closeButton.onClick.AddListener(Close);
-
+        // External buttons
         deckButton.onClick.AddListener(OpenDeck);
 
         if (drawButton != null)
@@ -43,20 +52,17 @@ public class CardPileViewer : MonoBehaviour
         if (discardButton != null)
             discardButton.onClick.AddListener(OpenDiscardPile);
 
-        if (exhaustButton != null)
-            exhaustButton.onClick.AddListener(OpenExhaustPile);
+        // Navigation
+        deckTab.onClick.AddListener(OpenDeck);
+        drawTab.onClick.AddListener(OpenDrawPile);
+        discardTab.onClick.AddListener(OpenDiscardPile);
+        exhaustTab.onClick.AddListener(OpenExhaustPile);
+
+        closeButton.onClick.AddListener(Close);
     }
 
     private void Update()
     {
-        if (IsOpen &&
-            turnManager != null &&
-            turnManager.IsCombatOver)
-        {
-            Close();
-            return;
-        }
-
         Keyboard keyboard = Keyboard.current;
 
         if (keyboard == null)
@@ -69,16 +75,16 @@ public class CardPileViewer : MonoBehaviour
         }
 
         if (keyboard.dKey.wasPressedThisFrame)
-            OpenDeck();
+            TogglePile(CardPileType.Deck);
 
-        else if (keyboard.qKey.wasPressedThisFrame)
-            OpenDrawPile();
+        if (keyboard.qKey.wasPressedThisFrame)
+            TogglePile(CardPileType.Draw);
 
-        else if (keyboard.wKey.wasPressedThisFrame)
-            OpenDiscardPile();
+        if (keyboard.wKey.wasPressedThisFrame)
+            TogglePile(CardPileType.Discard);
 
-        else if (keyboard.eKey.wasPressedThisFrame)
-            OpenExhaustPile();
+        if (keyboard.eKey.wasPressedThisFrame)
+            TogglePile(CardPileType.Exhaust);
     }
 
     public void OpenDeck()
@@ -101,86 +107,130 @@ public class CardPileViewer : MonoBehaviour
         OpenPile(CardPileType.Exhaust);
     }
 
-    public void OpenPile(CardPileType type)
+    private void TogglePile(CardPileType type)
     {
-        if (RunManager.Instance == null)
-            return;
-
-        if (type != CardPileType.Deck &&
-            deckManager == null)
-            return;
-
-        // Close when selecting the same pile.
         if (IsOpen && currentPile == type)
         {
             Close();
             return;
         }
 
-        // Lock combat actions while viewing cards.
-        if (!IsOpen && turnManager != null)
+        OpenPile(type);
+    }
+
+    private void OpenPile(CardPileType type)
+    {
+        if (RunManager.Instance == null)
+            return;
+
+        if (deckManager == null && type != CardPileType.Deck)
+            return;
+
+        if (!IsOpen)
         {
-            if (!turnManager.BeginViewingCards())
+            if (turnManager != null &&
+                !turnManager.BeginViewingCards())
                 return;
+
+            pilePanel.SetActive(true);
         }
 
         currentPile = type;
-        IsOpen = true;
 
-        pilePanel.SetActive(true);
+        RefreshNavigation();
 
-        IReadOnlyList<CardInstance> cards = GetCards(type);
-
-        titleText.text =
-            $"{GetTitle(type)} ({cards.Count})";
-
-        deckView.ShowCards(cards);
-
-        Debug.Log($"Opened {type}: {cards.Count} cards.");
+        deckView.ShowCards(GetCards(type));
     }
 
-    private IReadOnlyList<CardInstance> GetCards(
-        CardPileType type
-    )
+    private IEnumerable<CardInstance> GetCards(CardPileType type)
     {
-        return type switch
+        switch (type)
         {
-            CardPileType.Deck =>
-                RunManager.Instance.Deck,
+            case CardPileType.Deck:
+                return RunManager.Instance.Deck;
 
-            CardPileType.Draw =>
-                deckManager.DrawPile
+            case CardPileType.Draw:
+                return deckManager.DrawPile
                     .OrderBy(card => card.Name)
-                    .ToList(),
+                    .ToList();
 
-            CardPileType.Discard =>
-                deckManager.DiscardPile,
+            case CardPileType.Discard:
+                return deckManager.DiscardPile;
 
-            CardPileType.Exhaust =>
-                deckManager.ExhaustPile,
+            case CardPileType.Exhaust:
+                return deckManager.ExhaustPile;
 
-            _ => System.Array.Empty<CardInstance>()
-        };
+            default:
+                return Enumerable.Empty<CardInstance>();
+        }
     }
 
-    private string GetTitle(CardPileType type)
+    private void RefreshNavigation()
     {
-        return type switch
-        {
-            CardPileType.Deck => "YOUR DECK",
-            CardPileType.Draw => "DRAW PILE",
-            CardPileType.Discard => "DISCARD PILE",
-            CardPileType.Exhaust => "EXHAUST PILE",
-            _ => "CARDS"
-        };
+        bool inCombat = deckManager != null;
+
+        drawTab.gameObject.SetActive(inCombat);
+        discardTab.gameObject.SetActive(inCombat);
+        exhaustTab.gameObject.SetActive(inCombat);
+
+        UpdateTab(
+            deckTab,
+            CardPileType.Deck,
+            "Deck",
+            RunManager.Instance.Deck.Count
+        );
+
+        if (!inCombat)
+            return;
+
+        UpdateTab(
+            drawTab,
+            CardPileType.Draw,
+            "Draw",
+            deckManager.DrawPile.Count
+        );
+
+        UpdateTab(
+            discardTab,
+            CardPileType.Discard,
+            "Discard",
+            deckManager.DiscardPile.Count
+        );
+
+        UpdateTab(
+            exhaustTab,
+            CardPileType.Exhaust,
+            "Exhaust",
+            deckManager.ExhaustPile.Count
+        );
+    }
+
+    private void UpdateTab(
+        Button button,
+        CardPileType type,
+        string label,
+        int count)
+    {
+        bool selected = currentPile == type;
+
+        button.image.sprite = selected
+            ? selectedSprite
+            : normalSprite;
+
+        TMP_Text text =
+            button.GetComponentInChildren<TMP_Text>();
+
+        text.text = $"{label} ({count})";
+
+        text.color = selected
+            ? selectedColor
+            : normalColor;
     }
 
     public void Close()
     {
         if (!IsOpen)
             return;
-
-        IsOpen = false;
 
         deckView.ClearCards();
 
@@ -192,6 +242,34 @@ public class CardPileViewer : MonoBehaviour
 
     private void OnDisable()
     {
-        Close();
+        if (pilePanel != null)
+            Close();
+    }
+
+    private void OnDestroy()
+    {
+        if (deckButton != null)
+            deckButton.onClick.RemoveListener(OpenDeck);
+
+        if (drawButton != null)
+            drawButton.onClick.RemoveListener(OpenDrawPile);
+
+        if (discardButton != null)
+            discardButton.onClick.RemoveListener(OpenDiscardPile);
+
+        if (deckTab != null)
+            deckTab.onClick.RemoveListener(OpenDeck);
+
+        if (drawTab != null)
+            drawTab.onClick.RemoveListener(OpenDrawPile);
+
+        if (discardTab != null)
+            discardTab.onClick.RemoveListener(OpenDiscardPile);
+
+        if (exhaustTab != null)
+            exhaustTab.onClick.RemoveListener(OpenExhaustPile);
+
+        if (closeButton != null)
+            closeButton.onClick.RemoveListener(Close);
     }
 }

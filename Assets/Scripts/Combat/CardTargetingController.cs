@@ -179,6 +179,12 @@ public class CardTargetingController : MonoBehaviour
             );
         }
 
+        // Draw cards.
+        if (card.Draw > 0 && !turnManager.IsCombatOver)
+        {
+            handManager.DrawCards(card.Draw);
+        }
+
         stormManager.RegisterCardPlayed();
 
         Debug.Log(

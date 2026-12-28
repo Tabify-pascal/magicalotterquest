@@ -119,7 +119,8 @@ public class CardView : MonoBehaviour
             .Replace(
                 "{search}",
                 Card.SearchAmount.ToString()
-            );
+            )
+            .Replace("{draw}", Card.Draw.ToString());
     }
 
     private void RefreshRarity()
