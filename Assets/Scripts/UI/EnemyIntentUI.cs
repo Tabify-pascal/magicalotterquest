@@ -18,13 +18,21 @@ public class EnemyIntentUI : MonoBehaviour
     [SerializeField] private Sprite healSprite;
     [SerializeField] private Sprite unknownSprite;
 
-    public void ShowIntent(EnemyIntent intent)
+    public void ShowIntent(
+    EnemyIntent intent,
+    int? previewValue = null)
     {
         intentIcon.sprite = GetSprite(intent.Type);
         intentIcon.enabled = intentIcon.sprite != null;
 
-        intentValue.text = intent.Value > 0
-            ? intent.Value.ToString()
+        int displayValue = previewValue ?? intent.Value;
+
+        bool showValue =
+            intent.Type == EnemyIntentType.Attack ||
+            displayValue > 0;
+
+        intentValue.text = showValue
+            ? displayValue.ToString()
             : "";
     }
 

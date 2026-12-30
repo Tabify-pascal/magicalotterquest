@@ -2,17 +2,14 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class PowerIconUI : MonoBehaviour
+public class EffectIconUI : MonoBehaviour
 {
     [SerializeField] private Image iconImage;
     [SerializeField] private TMP_Text stackText;
 
-    public void Initialize(
-        PowerDefinition definition,
-        int stacks
-    )
+    public void Initialize(Sprite icon, int stacks)
     {
-        iconImage.sprite = definition.icon;
+        iconImage.sprite = icon;
 
         SetStacks(stacks);
     }

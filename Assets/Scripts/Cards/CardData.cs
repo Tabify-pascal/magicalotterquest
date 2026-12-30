@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 [CreateAssetMenu(
     fileName = "NewCard",
@@ -28,6 +29,9 @@ public class CardData : ScriptableObject
     [Header("Keywords")]
     public bool exhaust;
 
+    [Header("Status Effects")]
+    public List<CardStatusEffect> statusEffects = new();
+
     [Header("Power")]
     public PowerType powerType = PowerType.None;
 
@@ -54,7 +58,7 @@ public class CardData : ScriptableObject
     [Min(0)] public int searchAmount;
     [Min(0)] public int upgradedSearchAmount;
 
-    
+
 
     [Header("Description")]
     [TextArea]

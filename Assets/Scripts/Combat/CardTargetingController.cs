@@ -146,7 +146,7 @@ public class CardTargetingController : MonoBehaviour
         {
             int previousHealth = target.CurrentHealth;
 
-            target.TakeDamage(damage);
+            damage = player.Attack(target, damage);
 
             if (target.IsAlive &&
                 target.CurrentHealth < previousHealth &&
@@ -155,6 +155,12 @@ public class CardTargetingController : MonoBehaviour
             {
                 targetAnimator.PlayHurt();
             }
+        }
+
+        // Apply status effects.
+        if (!turnManager.IsCombatOver)
+        {
+            ApplyStatusEffects(card, target);
         }
 
         // Apply block to the player.
@@ -293,7 +299,7 @@ public class CardTargetingController : MonoBehaviour
 
         int previousHealth = target.CurrentHealth;
 
-        target.TakeDamage(damage);
+        damage = player.Attack(target, damage);
 
         if (target.IsAlive &&
             target.CurrentHealth < previousHealth &&
@@ -306,5 +312,34 @@ public class CardTargetingController : MonoBehaviour
         stormManager.RegisterCardPlayed();
 
         Debug.Log($"Charge played: {damage} damage.");
+    }
+
+    private void ApplyStatusEffects(
+    CardInstance card,
+    Combatant target)
+    {
+        if (card.Data.statusEffects == null)
+            return;
+
+        foreach (CardStatusEffect effect in card.Data.statusEffects)
+        {
+            if (effect == null ||
+                effect.type == StatusEffectType.None)
+                continue;
+
+            Combatant recipient = effect.applyToSelf
+                ? player
+                : target;
+
+            if (recipient == null || !recipient.IsAlive)
+                continue;
+
+            int amount = effect.GetAmount(card.IsUpgraded);
+
+            recipient.StatusEffects.Apply(
+                effect.type,
+                amount
+            );
+        }
     }
 }

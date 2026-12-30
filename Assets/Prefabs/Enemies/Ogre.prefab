@@ -181,6 +181,8 @@ GameObject:
   - component: {fileID: 33689131428330465}
   - component: {fileID: 126589595108699050}
   - component: {fileID: 6195829021021500487}
+  - component: {fileID: 5924275289641115241}
+  - component: {fileID: 913331114282588180}
   m_Layer: 6
   m_Name: Ogre
   m_TagString: Untagged
@@ -369,11 +371,34 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 272b1207eca516f42bccbf423c35a93a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyController
-  attackDamage: 2
-  blockAmount: 3
+  spawnOffset: {x: 0, y: 0, z: 0}
   player: {fileID: 0}
   playerAnimator: {fileID: 0}
   intentUI: {fileID: 4796299543847252186}
+--- !u!114 &5924275289641115241
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3095668445259266497}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17e8196bcc8ce4344a36bb4c040f9759, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StatusEffectManager
+--- !u!114 &913331114282588180
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3095668445259266497}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17e8196bcc8ce4344a36bb4c040f9759, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StatusEffectManager
 --- !u!1 &3160942329938554469
 GameObject:
   m_ObjectHideFlags: 0
@@ -760,7 +785,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b4e703b1c25de5b45a32eac8270e0608, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlockUI
-  combatant: {fileID: 6651631333818007899}
   shieldIcon: {fileID: 274334892697538198}
   blockText: {fileID: 2172441395381225403}
 --- !u!1 &5741286606636166829
@@ -988,7 +1012,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3317402822538ec4daadbe2366339deb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthBar
-  combatant: {fileID: 6651631333818007899}
   slider: {fileID: 2836774733464544080}
   healthText: {fileID: 4780716592851877512}
 --- !u!1 &7744017010041988703

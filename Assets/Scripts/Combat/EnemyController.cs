@@ -67,8 +67,6 @@ public class EnemyController : MonoBehaviour
 
         currentIntents.AddRange(intents);
 
-        intentUI.ShowIntents(currentIntents);
-
         Debug.Log(
             $"{name} prepared {currentIntents.Count} " +
             $"intents for dice roll {diceRoll}."
@@ -111,6 +109,34 @@ public class EnemyController : MonoBehaviour
                     yield return new WaitForSeconds(0.4f);
                     break;
 
+                case EnemyIntentType.Buff:
+                    combatant.StatusEffects.Apply(
+                        intent.StatusEffect,
+                        intent.Value
+                    );
+
+                    Debug.Log(
+                        $"{name} applies {intent.Value} " +
+                        $"{intent.StatusEffect} to itself."
+                    );
+
+                    yield return new WaitForSeconds(0.4f);
+                    break;
+
+                case EnemyIntentType.Debuff:
+                    player.StatusEffects.Apply(
+                        intent.StatusEffect,
+                        intent.Value
+                    );
+
+                    Debug.Log(
+                        $"{name} applies {intent.Value} " +
+                        $"{intent.StatusEffect} to the player."
+                    );
+
+                    yield return new WaitForSeconds(0.4f);
+                    break;
+
                 default:
                     Debug.LogWarning(
                         $"Intent {intent.Type} is not implemented."
@@ -133,7 +159,7 @@ public class EnemyController : MonoBehaviour
 
         int previousHealth = player.CurrentHealth;
 
-        player.TakeDamage(damage);
+        damage = combatant.Attack(player, damage);
 
         if (player.IsAlive &&
             player.CurrentHealth < previousHealth)
@@ -144,5 +170,21 @@ public class EnemyController : MonoBehaviour
         Debug.Log($"{name} attacks for {damage} damage!");
 
         yield return new WaitForSeconds(0.5f);
+    }
+
+    public void RefreshIntentPreview(
+    ref int playerVulnerable)
+    {
+        if (!IsAlive)
+        {
+            intentUI.Clear();
+            return;
+        }
+
+        intentUI.ShowIntents(
+            currentIntents,
+            combatant.StatusEffects,
+            ref playerVulnerable
+        );
     }
 }

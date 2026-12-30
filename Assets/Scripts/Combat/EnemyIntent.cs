@@ -21,12 +21,18 @@ public class EnemyIntent
     public EnemyIntentType Type => type;
     public int Value => value;
 
+    [SerializeField]
+    private StatusEffectType statusEffect;
+
+    public StatusEffectType StatusEffect => statusEffect;
+
     public EnemyIntent(
-        EnemyIntentType type,
-        int value = 0
-    )
+    EnemyIntentType type,
+    int value = 0,
+    StatusEffectType statusEffect = StatusEffectType.None)
     {
         this.type = type;
         this.value = value;
+        this.statusEffect = statusEffect;
     }
 }

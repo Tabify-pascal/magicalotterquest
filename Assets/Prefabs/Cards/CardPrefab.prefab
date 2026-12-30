@@ -489,7 +489,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 1176422648425899598, guid: af1c09268bce1924a8c5c87a474a498c, type: 3}
+  m_Sprite: {fileID: 2183710310387953106, guid: 36ea3c0321aa0d0439ef40d67594bb5b, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

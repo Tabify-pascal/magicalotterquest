@@ -393,7 +393,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3317402822538ec4daadbe2366339deb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthBar
-  combatant: {fileID: 5990994495712950458}
   slider: {fileID: 1505072914488442031}
   healthText: {fileID: 340303232979154695}
 --- !u!1 &1061342683940278797
@@ -647,6 +646,8 @@ GameObject:
   - component: {fileID: 2611967929427083709}
   - component: {fileID: 5129007280899083013}
   - component: {fileID: 6670131306550663187}
+  - component: {fileID: 2342641017207536812}
+  - component: {fileID: -4816646479504255084}
   m_Layer: 6
   m_Name: Merfolk
   m_TagString: Untagged
@@ -790,8 +791,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 272b1207eca516f42bccbf423c35a93a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyController
-  attackDamage: 2
-  blockAmount: 3
+  spawnOffset: {x: 0, y: 0, z: 0}
   player: {fileID: 0}
   playerAnimator: {fileID: 0}
   intentUI: {fileID: 3342956263304596633}
@@ -841,6 +841,30 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.92, y: 1.28}
   m_EdgeRadius: 0
+--- !u!114 &2342641017207536812
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6508965906515872166}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17e8196bcc8ce4344a36bb4c040f9759, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StatusEffectManager
+--- !u!114 &-4816646479504255084
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6508965906515872166}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17e8196bcc8ce4344a36bb4c040f9759, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StatusEffectManager
 --- !u!1 &6571685376131391206
 GameObject:
   m_ObjectHideFlags: 0
@@ -891,7 +915,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b4e703b1c25de5b45a32eac8270e0608, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlockUI
-  combatant: {fileID: 5990994495712950458}
   shieldIcon: {fileID: 6503666797485602929}
   blockText: {fileID: 5335696640112765167}
 --- !u!1 &7748633661407265153

@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 739ac6011466dcf4ba381aa4df4b4eea
+guid: 2d65b8039304c394bb087775942ee573
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -587750861936346608
-    second: firebreathing_power_24x24_0
+      213: 19777644500032256
+    second: necropotence_108x74_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: firebreathing_power_24x24_0
+      name: necropotence_108x74_0
       rect:
         serializedVersion: 2
-        x: 1
+        x: 0
         y: 0
-        width: 21
-        height: 24
+        width: 108
+        height: 74
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 01abad184b3e7d7f0800000000000000
-      internalID: -587750861936346608
+      spriteID: 00b1be2b9a3464000800000000000000
+      internalID: 19777644500032256
       vertices: []
       indices: 
       edges: []
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      firebreathing_power_24x24_0: -587750861936346608
+      necropotence_108x74_0: 19777644500032256
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -2,6 +2,8 @@
 using System;
 using UnityEngine;
 
+[RequireComponent(typeof(StatusEffectManager))]
+
 public class Combatant : MonoBehaviour
 {
     [SerializeField, Min(1)] private int maxHealth = 10;
@@ -16,8 +18,13 @@ public class Combatant : MonoBehaviour
     public event Action<int> OnBlockChanged;
     public event Action OnDeath;
 
+    public StatusEffectManager StatusEffects { get; private set; }
+
+
     private void Awake()
     {
+        StatusEffects = GetComponent<StatusEffectManager>();
+
         CurrentHealth = maxHealth;
         CurrentBlock = 0;
     }
@@ -75,9 +82,47 @@ public class Combatant : MonoBehaviour
 
     public void InitializeHealth(int maximum, int current)
     {
+        StatusEffects.ClearAll();
         maxHealth = Mathf.Max(1, maximum);
         CurrentHealth = Mathf.Clamp(current, 0, maxHealth);
 
         OnHealthChanged?.Invoke(CurrentHealth, maxHealth);
+    }
+
+    public int PreviewAttackDamage(
+    Combatant target,
+    int baseDamage)
+    {
+        if (target == null || !target.IsAlive)
+            return 0;
+
+        if (StatusEffects.HasEffect(StatusEffectType.Disarm))
+            return 0;
+
+        return StatusEffects.CalculateAttackDamage(
+            baseDamage,
+            target.StatusEffects
+        );
+    }
+
+    public int Attack(Combatant target, int baseDamage)
+    {
+        if (!IsAlive || target == null || !target.IsAlive)
+            return 0;
+
+        if (baseDamage <= 0)
+            return 0;
+
+        if (StatusEffects.TryConsumeDisarm())
+            return 0;
+
+        int damage = StatusEffects.CalculateAttackDamage(
+            baseDamage,
+            target.StatusEffects
+        );
+
+        target.TakeDamage(damage);
+
+        return damage;
     }
 }
