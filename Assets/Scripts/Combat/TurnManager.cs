@@ -42,6 +42,9 @@ public class TurnManager : MonoBehaviour
     [SerializeField] private ChargeManager chargeManager;
     [SerializeField] private CardSearchManager cardSearchManager;
 
+    [Header("Relics")]
+    [SerializeField] private RelicManager relicManager;
+
     private readonly List<EnemyController> enemies = new();
     private readonly HashSet<EnemyController> defeatedEnemies = new();
 
@@ -98,7 +101,15 @@ public class TurnManager : MonoBehaviour
                 += RefreshEnemyIntents;
         }
 
+        if (!player.IsAlive)
+        {
+            HandlePlayerDeath();
+            return;
+        }
+
         deckManager.InitializeDeck();
+
+        relicManager.Initialize(enemies);
 
         StartPlayerTurn();
     }
@@ -155,6 +166,12 @@ public class TurnManager : MonoBehaviour
         energyManager.Refill();
         stormManager.ResetStorm();
 
+        // Combat start and turn start relics.
+        relicManager.BeginTurn(TurnNumber == 1);
+
+        if (IsCombatOver)
+            yield break;
+
         int diceRoll = diceManager.Roll();
 
         yield return new WaitForSeconds(diceRollDelay);
@@ -162,8 +179,13 @@ public class TurnManager : MonoBehaviour
         if (IsCombatOver)
             yield break;
 
-        // Relic effects will be triggered here later.
+        // Dice relics.
+        relicManager.HandleDiceRoll(diceRoll);
 
+        if (IsCombatOver)
+            yield break;
+
+        // Prepare enemy intents.
         foreach (EnemyController enemy in enemies)
         {
             if (enemy.IsAlive)
@@ -174,9 +196,12 @@ public class TurnManager : MonoBehaviour
 
         RefreshEnemyIntents();
 
+        // Normal card draw.
         handManager.DrawCards(cardsPerTurn);
 
         CurrentState = TurnState.Player;
+
+        relicManager.EnableManualRelics();
 
         endTurnButton.interactable = true;
 
@@ -196,7 +221,11 @@ public class TurnManager : MonoBehaviour
         endTurnButton.interactable = false;
 
         targetingController.CancelSelection();
+
+        relicManager.EndTurn();
+
         handManager.DiscardHand();
+
         player.StatusEffects.EndTurn();
 
         StartCoroutine(ExecuteEnemyTurn());
@@ -306,6 +335,7 @@ public class TurnManager : MonoBehaviour
     private void FinishCombat()
     {
         StopAllCoroutines();
+        relicManager.EndCombat();
         cardSearchManager.CancelSearch();
 
         targetingController.CancelSelection();

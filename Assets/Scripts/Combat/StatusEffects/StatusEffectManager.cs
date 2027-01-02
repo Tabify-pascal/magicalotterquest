@@ -12,6 +12,9 @@ public class StatusEffectManager : MonoBehaviour
     public IReadOnlyDictionary<StatusEffectType, int>
         Effects => effects;
 
+    private int temporaryStrength;
+    private int nextAttackStrength;
+
     public int GetStacks(StatusEffectType type)
     {
         return effects.TryGetValue(type, out int stacks)
@@ -61,8 +64,8 @@ public class StatusEffectManager : MonoBehaviour
 
     public void ClearAll()
     {
-        if (effects.Count == 0)
-            return;
+        temporaryStrength = 0;
+        nextAttackStrength = 0;
 
         effects.Clear();
 
@@ -119,6 +122,47 @@ public class StatusEffectManager : MonoBehaviour
     {
         Remove(StatusEffectType.Weak);
         Remove(StatusEffectType.Vulnerable);
+
+        if (temporaryStrength > 0)
+        {
+            int amount = temporaryStrength;
+
+            temporaryStrength = 0;
+
+            Remove(StatusEffectType.Strength, amount);
+        }
+    }
+
+    public void GainTemporaryStrength(int amount)
+    {
+        if (amount <= 0)
+            return;
+
+        temporaryStrength += amount;
+
+        Apply(StatusEffectType.Strength, amount);
+    }
+
+    public void GainNextAttackStrength(int amount)
+    {
+        if (amount <= 0)
+            return;
+
+        nextAttackStrength += amount;
+
+        Apply(StatusEffectType.Strength, amount);
+    }
+
+    public void ConsumeNextAttackStrength()
+    {
+        if (nextAttackStrength <= 0)
+            return;
+
+        int amount = nextAttackStrength;
+
+        nextAttackStrength = 0;
+
+        Remove(StatusEffectType.Strength, amount);
     }
 
 #if UNITY_EDITOR

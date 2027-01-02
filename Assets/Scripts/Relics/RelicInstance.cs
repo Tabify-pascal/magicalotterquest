@@ -13,6 +13,7 @@ public class RelicInstance
     public bool IsAvailable { get; private set; }
 
     public event Action OnChanged;
+    public event Action OnTriggered;
 
     public RelicInstance(RelicData data)
     {
@@ -86,5 +87,10 @@ public class RelicInstance
         IsAvailable = false;
 
         OnChanged?.Invoke();
+    }
+
+    public void NotifyTriggered()
+    {
+        OnTriggered?.Invoke();
     }
 }

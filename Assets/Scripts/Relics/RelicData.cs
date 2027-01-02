@@ -27,6 +27,9 @@ public class RelicData : ScriptableObject
     [Header("Usage")]
     public RelicUsage usage = RelicUsage.Unlimited;
 
+    [Header("Availability")]
+    public bool availableAsBlessing;
+
     [Min(1)]
     public int maximumUses = 1;
 

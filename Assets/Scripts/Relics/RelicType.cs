@@ -1,5 +1,6 @@
 public enum RelicType
 {
-    Normal,
-    Boss
+    Normal = 0,
+    Boss = 1,
+    Event = 2
 }

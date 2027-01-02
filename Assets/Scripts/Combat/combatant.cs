@@ -121,8 +121,35 @@ public class Combatant : MonoBehaviour
             target.StatusEffects
         );
 
+        StatusEffects.ConsumeNextAttackStrength();
+
         target.TakeDamage(damage);
 
         return damage;
+    }
+
+    public int Heal(int amount)
+    {
+        if (amount <= 0 || !IsAlive)
+            return 0;
+
+        int previousHealth = CurrentHealth;
+
+        CurrentHealth = Mathf.Min(
+            maxHealth,
+            CurrentHealth + amount
+        );
+
+        int healed = CurrentHealth - previousHealth;
+
+        if (healed > 0)
+        {
+            OnHealthChanged?.Invoke(
+                CurrentHealth,
+                maxHealth
+            );
+        }
+
+        return healed;
     }
 }
