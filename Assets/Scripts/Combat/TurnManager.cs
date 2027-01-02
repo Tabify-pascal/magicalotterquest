@@ -42,6 +42,9 @@ public class TurnManager : MonoBehaviour
     [SerializeField] private ChargeManager chargeManager;
     [SerializeField] private CardSearchManager cardSearchManager;
 
+    [Header("Relics")]
+    [SerializeField] private RelicManager relicManager;
+
     private readonly List<EnemyController> enemies = new();
     private readonly HashSet<EnemyController> defeatedEnemies = new();
 
@@ -87,9 +90,15 @@ public class TurnManager : MonoBehaviour
         player.OnDeath += HandlePlayerDeath;
         player.OnHealthChanged += HandlePlayerHealthChanged;
 
+        player.StatusEffects.OnStatusEffectsChanged
+            += RefreshEnemyIntents;
+
         foreach (EnemyController enemy in enemies)
         {
             enemy.Combatant.OnDeath += HandleEnemyDeath;
+
+            enemy.Combatant.StatusEffects.OnStatusEffectsChanged
+                += RefreshEnemyIntents;
         }
 
         if (!player.IsAlive)
@@ -100,6 +109,8 @@ public class TurnManager : MonoBehaviour
 
         deckManager.InitializeDeck();
 
+        relicManager.Initialize(enemies);
+
         StartPlayerTurn();
     }
 
@@ -108,14 +119,29 @@ public class TurnManager : MonoBehaviour
         if (player != null)
         {
             player.OnDeath -= HandlePlayerDeath;
-            player.OnHealthChanged -= HandlePlayerHealthChanged;
+
+            player.OnHealthChanged
+                -= HandlePlayerHealthChanged;
+
+            if (player.StatusEffects != null)
+            {
+                player.StatusEffects.OnStatusEffectsChanged
+                    -= RefreshEnemyIntents;
+            }
         }
 
         foreach (EnemyController enemy in enemies)
         {
-            if (enemy != null && enemy.Combatant != null)
+            if (enemy == null || enemy.Combatant == null)
+                continue;
+
+            enemy.Combatant.OnDeath -= HandleEnemyDeath;
+
+            if (enemy.Combatant.StatusEffects != null)
             {
-                enemy.Combatant.OnDeath -= HandleEnemyDeath;
+                enemy.Combatant.StatusEffects
+                    .OnStatusEffectsChanged
+                    -= RefreshEnemyIntents;
             }
         }
     }
@@ -140,6 +166,12 @@ public class TurnManager : MonoBehaviour
         energyManager.Refill();
         stormManager.ResetStorm();
 
+        // Combat start and turn start relics.
+        relicManager.BeginTurn(TurnNumber == 1);
+
+        if (IsCombatOver)
+            yield break;
+
         int diceRoll = diceManager.Roll();
 
         yield return new WaitForSeconds(diceRollDelay);
@@ -147,8 +179,13 @@ public class TurnManager : MonoBehaviour
         if (IsCombatOver)
             yield break;
 
-        // Relic effects will be triggered here later.
+        // Dice relics.
+        relicManager.HandleDiceRoll(diceRoll);
 
+        if (IsCombatOver)
+            yield break;
+
+        // Prepare enemy intents.
         foreach (EnemyController enemy in enemies)
         {
             if (enemy.IsAlive)
@@ -157,9 +194,14 @@ public class TurnManager : MonoBehaviour
             }
         }
 
+        RefreshEnemyIntents();
+
+        // Normal card draw.
         handManager.DrawCards(cardsPerTurn);
 
         CurrentState = TurnState.Player;
+
+        relicManager.EnableManualRelics();
 
         endTurnButton.interactable = true;
 
@@ -179,7 +221,12 @@ public class TurnManager : MonoBehaviour
         endTurnButton.interactable = false;
 
         targetingController.CancelSelection();
+
+        relicManager.EndTurn();
+
         handManager.DiscardHand();
+
+        player.StatusEffects.EndTurn();
 
         StartCoroutine(ExecuteEnemyTurn());
     }
@@ -197,6 +244,11 @@ public class TurnManager : MonoBehaviour
                 continue;
 
             yield return enemy.ExecuteTurn();
+
+            if (!IsCombatOver && enemy.IsAlive)
+            {
+                enemy.Combatant.StatusEffects.EndTurn();
+            }
         }
 
         if (!IsCombatOver)
@@ -223,6 +275,8 @@ public class TurnManager : MonoBehaviour
 
             Debug.Log($"{enemy.name} defeated!");
         }
+
+        RefreshEnemyIntents();
 
         foreach (EnemyController enemy in enemies)
         {
@@ -281,6 +335,7 @@ public class TurnManager : MonoBehaviour
     private void FinishCombat()
     {
         StopAllCoroutines();
+        relicManager.EndCombat();
         cardSearchManager.CancelSearch();
 
         targetingController.CancelSelection();
@@ -344,5 +399,33 @@ public class TurnManager : MonoBehaviour
         CurrentState = TurnState.Player;
 
         endTurnButton.interactable = true;
+    }
+
+    private void RefreshEnemyIntents()
+    {
+        if (IsCombatOver ||
+            CurrentState == TurnState.Enemy ||
+            TurnNumber == 0)
+            return;
+
+        int playerVulnerable = player.StatusEffects.GetStacks(
+            StatusEffectType.Vulnerable
+        );
+
+        // Account for the end of the player's turn.
+        playerVulnerable = Mathf.Max(
+            0,
+            playerVulnerable - 1
+        );
+
+        foreach (EnemyController enemy in enemies)
+        {
+            if (enemy == null || !enemy.IsAlive)
+                continue;
+
+            enemy.RefreshIntentPreview(
+                ref playerVulnerable
+            );
+        }
     }
 }

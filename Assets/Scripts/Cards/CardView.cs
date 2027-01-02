@@ -121,6 +121,26 @@ public class CardView : MonoBehaviour
                 Card.SearchAmount.ToString()
             )
             .Replace("{draw}", Card.Draw.ToString());
+
+            if (Card.Data.statusEffects != null)
+{
+    foreach (CardStatusEffect effect in Card.Data.statusEffects)
+    {
+        if (effect == null ||
+            effect.type == StatusEffectType.None)
+            continue;
+
+        string placeholder =
+            "{" + effect.type.ToString().ToLowerInvariant() + "}";
+
+        int amount = effect.GetAmount(Card.IsUpgraded);
+
+        descriptionText.text = descriptionText.text.Replace(
+            placeholder,
+            amount.ToString()
+        );
+    }
+}
     }
 
     private void RefreshRarity()

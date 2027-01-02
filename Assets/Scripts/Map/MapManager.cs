@@ -274,7 +274,7 @@ public class MapManager : MonoBehaviour
                 break;
 
             case MapNodeType.Treasure:
-                Debug.Log("Treasure - Coming soon!");
+                SceneManager.LoadScene("RelicRoom");
                 break;
         }
     }

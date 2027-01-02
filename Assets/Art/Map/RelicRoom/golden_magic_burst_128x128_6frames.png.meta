@@ -1,0 +1,346 @@
+fileFormatVersion: 2
+guid: ae26566ef8a653f4880c2685ebcda735
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 971845128479540483
+    second: golden_magic_burst_128x128_6frames_0
+  - first:
+      213: -3564002514374492369
+    second: golden_magic_burst_128x128_6frames_1
+  - first:
+      213: 8838005612477962849
+    second: golden_magic_burst_128x128_6frames_2
+  - first:
+      213: -6618752755931806068
+    second: golden_magic_burst_128x128_6frames_3
+  - first:
+      213: 8801131472358270351
+    second: golden_magic_burst_128x128_6frames_4
+  - first:
+      213: -2066207563322723997
+    second: golden_magic_burst_128x128_6frames_5
+  - first:
+      213: 3754001597074524750
+    second: golden_magic_burst_128x128_6frames_6
+  - first:
+      213: -7652494397086458538
+    second: golden_magic_burst_128x128_6frames_7
+  - first:
+      213: 5439698200989565316
+    second: golden_magic_burst_128x128_6frames_8
+  - first:
+      213: -4922995129972533533
+    second: golden_magic_burst_128x128_6frames_9
+  - first:
+      213: 5777600925003431128
+    second: golden_magic_burst_128x128_6frames_10
+  - first:
+      213: -2741296878385071228
+    second: golden_magic_burst_128x128_6frames_11
+  - first:
+      213: -2979488898820660912
+    second: golden_magic_burst_128x128_6frames_12
+  - first:
+      213: -9218700603483696776
+    second: golden_magic_burst_128x128_6frames_13
+  - first:
+      213: -8392800976987429377
+    second: golden_magic_burst_128x128_6frames_14
+  - first:
+      213: 3156820176556856781
+    second: golden_magic_burst_128x128_6frames_15
+  - first:
+      213: -1950530274193790738
+    second: golden_magic_burst_128x128_6frames_16
+  - first:
+      213: 250907364267860142
+    second: golden_magic_burst_128x128_6frames_17
+  - first:
+      213: -5962215491274265232
+    second: golden_magic_burst_128x128_6frames_18
+  - first:
+      213: 3275381762263215076
+    second: golden_magic_burst_128x128_6frames_19
+  - first:
+      213: -7972948701251459375
+    second: golden_magic_burst_128x128_6frames_20
+  - first:
+      213: -4246663926214608797
+    second: golden_magic_burst_128x128_6frames_21
+  - first:
+      213: -2534776979365853244
+    second: golden_magic_burst_128x128_6frames_22
+  - first:
+      213: -7024401556223048525
+    second: golden_magic_burst_128x128_6frames_23
+  - first:
+      213: 6809837937429513791
+    second: golden_magic_burst_128x128_6frames_24
+  - first:
+      213: -796027111267026252
+    second: golden_magic_burst_128x128_6frames_25
+  - first:
+      213: -7764500189093207781
+    second: golden_magic_burst_128x128_6frames_26
+  - first:
+      213: -7471961712324326654
+    second: golden_magic_burst_128x128_6frames_27
+  - first:
+      213: 6110046787266941403
+    second: golden_magic_burst_128x128_6frames_28
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: golden_magic_burst_128x128_6frames_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30587bbceffac7d00800000000000000
+      internalID: 971845128479540483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden_magic_burst_128x128_6frames_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2ffb18989e1a8ec0800000000000000
+      internalID: -3564002514374492369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden_magic_burst_128x128_6frames_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16a58ae5747e6aa70800000000000000
+      internalID: 8838005612477962849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden_magic_burst_128x128_6frames_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c860c86af677524a0800000000000000
+      internalID: -6618752755931806068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden_magic_burst_128x128_6frames_4
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f85ec679176e32a70800000000000000
+      internalID: 8801131472358270351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: golden_magic_burst_128x128_6frames_5
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3617ceb1b2b5353e0800000000000000
+      internalID: -2066207563322723997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: c5df79981e6f6dd479cec36465d3eb3c
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":3.0,"y":2.0},"gridSpriteSize":{"x":128.0,"y":128.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      golden_magic_burst_128x128_6frames_0: 971845128479540483
+      golden_magic_burst_128x128_6frames_1: -3564002514374492369
+      golden_magic_burst_128x128_6frames_2: 8838005612477962849
+      golden_magic_burst_128x128_6frames_3: -6618752755931806068
+      golden_magic_burst_128x128_6frames_4: 8801131472358270351
+      golden_magic_burst_128x128_6frames_5: -2066207563322723997
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

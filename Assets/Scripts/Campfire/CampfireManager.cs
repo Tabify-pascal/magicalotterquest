@@ -48,6 +48,12 @@ public class CampfireManager : MonoBehaviour
     private bool actionCompleted;
     private bool isLeaving;
 
+    private bool RestDisabled =>
+    run.HasRelicEffect(RelicEffectType.DisableRest);
+
+    private bool SmithDisabled =>
+        run.HasRelicEffect(RelicEffectType.DisableSmith);
+
     private void Start()
     {
         run = RunManager.Instance;
@@ -100,12 +106,17 @@ public class CampfireManager : MonoBehaviour
     {
         int healAmount = GetRestAmount();
 
-        restButton.interactable = healAmount > 0;
+        restButton.interactable =
+            healAmount > 0 && !RestDisabled;
 
         ChoiceButtonUI choiceUI =
             restButton.GetComponent<ChoiceButtonUI>();
 
-        choiceUI.SetHoverText($"HEAL {healAmount} HP");
+        choiceUI.SetHoverText(
+            RestDisabled
+                ? "DISABLED"
+                : $"HEAL {healAmount} HP"
+        );
     }
 
     private void UpdateSmithButton()
@@ -121,11 +132,24 @@ public class CampfireManager : MonoBehaviour
             }
         }
 
-        smithButton.interactable = canUpgrade;
+        smithButton.interactable =
+            canUpgrade && !SmithDisabled;
+
+        ChoiceButtonUI choiceUI =
+            smithButton.GetComponent<ChoiceButtonUI>();
+
+        choiceUI.SetHoverText(
+            SmithDisabled
+                ? "DISABLED"
+                : "UPGRADE A CARD"
+        );
     }
 
     private void Rest()
     {
+        if (RestDisabled)
+            return;
+
         if (actionCompleted || isLeaving)
             return;
 
@@ -150,6 +174,9 @@ public class CampfireManager : MonoBehaviour
 
     private void OpenSmith()
     {
+        if (SmithDisabled)
+            return;
+
         if (actionCompleted || isLeaving)
             return;
 
@@ -227,6 +254,9 @@ public class CampfireManager : MonoBehaviour
 
     private void ConfirmUpgrade()
     {
+        if (SmithDisabled)
+            return;
+            
         if (actionCompleted || isLeaving)
             return;
 

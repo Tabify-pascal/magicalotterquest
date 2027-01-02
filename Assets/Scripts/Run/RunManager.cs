@@ -30,6 +30,19 @@ public class RunManager : MonoBehaviour
     [SerializeField, Min(1)] private int startingMaxHealth = 10;
     [SerializeField, Min(0)] private int startingGold = 0;
 
+    [Header("Starting Relics")]
+    [SerializeField]
+    private List<RelicData> startingRelics = new();
+
+    private readonly List<RelicInstance> relics = new();
+
+    public IReadOnlyList<RelicInstance> Relics => relics;
+
+    public event Action OnRelicsChanged;
+
+
+
+
     private readonly List<CardInstance> deck = new();
 
     public IReadOnlyList<CardInstance> Deck => deck;
@@ -60,6 +73,7 @@ public class RunManager : MonoBehaviour
     public void StartNewRun()
     {
         deck.Clear();
+        relics.Clear();
         CurrentMap = null;
 
         CurrentLevelIndex = 0;
@@ -90,6 +104,18 @@ public class RunManager : MonoBehaviour
         OnDeckSizeChanged?.Invoke(deck.Count);
 
         Debug.Log($"New run started with {deck.Count} cards.");
+
+        foreach (RelicData relic in startingRelics)
+        {
+            if (relic == null || HasRelic(relic))
+                continue;
+
+            relics.Add(new RelicInstance(relic));
+        }
+
+        OnRelicsChanged?.Invoke();
+
+        Debug.Log($"Starting relics: {relics.Count}");
     }
 
     public void AddCard(CardInstance card)
@@ -248,6 +274,69 @@ public class RunManager : MonoBehaviour
         Debug.Log($"Spent {amount} gold. Remaining: {Gold}");
 
         return true;
+    }
+
+    public bool HasRelic(RelicData data)
+    {
+        return relics.Exists(relic => relic.Data == data);
+    }
+
+    public bool AddRelic(RelicData data)
+    {
+        if (data == null)
+
+            return false;
+
+        if (HasRelic(data))
+        {
+            Debug.LogWarning(
+                $"Already owns relic: {data.relicName}"
+            );
+
+            return false;
+        }
+
+        RelicInstance relic = new RelicInstance(data);
+
+        relics.Add(relic);
+
+        OnRelicsChanged?.Invoke();
+
+        Debug.Log($"Obtained relic: {data.relicName}");
+
+        return true;
+    }
+
+    public bool RemoveRelic(RelicInstance relic)
+    {
+        if (relic == null || !relics.Remove(relic))
+            return false;
+
+        OnRelicsChanged?.Invoke();
+
+        Debug.Log($"Removed relic: {relic.Data.relicName}");
+
+        return true;
+    }
+
+    public bool HasRelicEffect(RelicEffectType effectType)
+    {
+        foreach (RelicInstance relic in relics)
+        {
+            foreach (RelicEffect effect in relic.Data.effects)
+            {
+                if (effect == null)
+                    continue;
+
+                if (effect.trigger == RelicTrigger.Passive &&
+                    effect.effectType == effectType)
+                {
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 
 }

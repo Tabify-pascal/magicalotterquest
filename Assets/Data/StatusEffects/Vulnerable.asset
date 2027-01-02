@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28dc9617adf3bdf43ad3d6a9217e5d52, type: 3}
+  m_Name: Vulnerable
+  m_EditorClassIdentifier: Assembly-CSharp::StatusEffectDefinition
+  effectType: 3
+  effectName: Vulnerable
+  icon: {fileID: 824991859850368941, guid: 68a5136f405388f429771d4bd1f48487, type: 3}
+  description: 'Receive 1 additional damage from attacks.
+
+    Lose 1 stack at the end of turn.'
+  isDebuff: 1

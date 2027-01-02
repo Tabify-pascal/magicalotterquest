@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87763793ef69b9f4987574bd6e334228, type: 3}
+  m_Name: MoxRuby
+  m_EditorClassIdentifier: Assembly-CSharp::RelicData
+  relicName: Mox Ruby
+  icon: {fileID: 453917169194445381, guid: c708b997dd2f5cc4d8ce4c09d6ee026e, type: 3}
+  relicType: 1
+  description: 'Gain 1 additional Energy each turn.
+
+    You can no longer Rest at Campfires.'
+  flavourText: 
+  effects:
+  - trigger: 4
+    effectType: 1
+    amount: 1
+    diceResults: 
+  - trigger: 0
+    effectType: 16
+    amount: 1
+    diceResults: 
+  usage: 0
+  availableAsBlessing: 0
+  maximumUses: 1
+  goldCost: 7
