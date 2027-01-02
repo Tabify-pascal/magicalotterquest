@@ -40,6 +40,26 @@ public class RunManager : MonoBehaviour
 
     public event Action OnRelicsChanged;
 
+    [Header("Starting Potions")]
+    [SerializeField]
+    private List<PotionData> startingPotions = new();
+
+    public const int PotionSlotCount = 3;
+
+    private readonly PotionData[] potions =
+        new PotionData[PotionSlotCount];
+
+    public IReadOnlyList<PotionData> Potions => potions;
+
+    public event Action OnPotionsChanged;
+
+    public bool HasEmptyPotionSlot =>
+        Array.IndexOf(potions, null) >= 0;
+
+    public bool CanGainPotion =>
+        HasEmptyPotionSlot &&
+        !HasRelicEffect(RelicEffectType.DisablePotionGain);
+
 
 
 
@@ -74,6 +94,7 @@ public class RunManager : MonoBehaviour
     {
         deck.Clear();
         relics.Clear();
+        Array.Clear(potions, 0, potions.Length);
         CurrentMap = null;
 
         CurrentLevelIndex = 0;
@@ -114,6 +135,16 @@ public class RunManager : MonoBehaviour
         }
 
         OnRelicsChanged?.Invoke();
+
+        foreach (PotionData potion in startingPotions)
+        {
+            if (potion == null)
+                continue;
+
+            TryAddPotion(potion);
+        }
+
+        OnPotionsChanged?.Invoke();
 
         Debug.Log($"Starting relics: {relics.Count}");
     }
@@ -337,6 +368,52 @@ public class RunManager : MonoBehaviour
         }
 
         return false;
+    }
+
+    public PotionData GetPotion(int slotIndex)
+    {
+        if (slotIndex < 0 || slotIndex >= potions.Length)
+            return null;
+
+        return potions[slotIndex];
+    }
+
+    public bool TryAddPotion(PotionData potion)
+    {
+        if (potion == null || !CanGainPotion)
+            return false;
+
+        int emptySlot = Array.IndexOf(potions, null);
+
+        if (emptySlot < 0)
+            return false;
+
+        potions[emptySlot] = potion;
+
+        OnPotionsChanged?.Invoke();
+
+        Debug.Log(
+            $"Obtained {potion.potionName} " +
+            $"in slot {emptySlot}."
+        );
+
+        return true;
+    }
+
+    public bool RemovePotion(int slotIndex)
+    {
+        PotionData potion = GetPotion(slotIndex);
+
+        if (potion == null)
+            return false;
+
+        potions[slotIndex] = null;
+
+        OnPotionsChanged?.Invoke();
+
+        Debug.Log($"Removed {potion.potionName}.");
+
+        return true;
     }
 
 }

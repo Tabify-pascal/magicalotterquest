@@ -6895,6 +6895,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5123583596161945505, guid: e535a57343123044793e3afde61aba59, type: 3}
+      propertyPath: startingPotions.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5123583596161945505, guid: e535a57343123044793e3afde61aba59, type: 3}
       propertyPath: 'startingRelics.Array.data[0]'
       value: 
       objectReference: {fileID: 11400000, guid: 502d2bdec457cce47902a4eb7f9b37f4, type: 2}
@@ -6934,6 +6938,14 @@ PrefabInstance:
       propertyPath: 'startingRelics.Array.data[9]'
       value: 
       objectReference: {fileID: 11400000, guid: 6c9d46a1e48232443a18c515c89220dd, type: 2}
+    - target: {fileID: 5123583596161945505, guid: e535a57343123044793e3afde61aba59, type: 3}
+      propertyPath: 'startingPotions.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 0b35f60eff8e9b643a03a86e8e2778e0, type: 2}
+    - target: {fileID: 5123583596161945505, guid: e535a57343123044793e3afde61aba59, type: 3}
+      propertyPath: 'startingPotions.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 02e0fd74db11f2b499417620d860f980, type: 2}
     - target: {fileID: 5123583596161945505, guid: e535a57343123044793e3afde61aba59, type: 3}
       propertyPath: 'startingRelics.Array.data[10]'
       value: 
@@ -7362,6 +7374,30 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1337020194}
     m_Modifications:
+    - target: {fileID: 2513558798201992150, guid: d991488bf36bc0f4286fdd2942fe4fd1, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2513558798201992150, guid: d991488bf36bc0f4286fdd2942fe4fd1, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2513558798201992150, guid: d991488bf36bc0f4286fdd2942fe4fd1, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2513558798201992150, guid: d991488bf36bc0f4286fdd2942fe4fd1, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2513558798201992150, guid: d991488bf36bc0f4286fdd2942fe4fd1, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2513558798201992150, guid: d991488bf36bc0f4286fdd2942fe4fd1, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3866614099756303398, guid: d991488bf36bc0f4286fdd2942fe4fd1, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
